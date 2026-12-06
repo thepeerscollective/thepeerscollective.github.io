@@ -10,6 +10,7 @@ type P = { x: number; y: number };
 const BROKEN: P = { x: 2, y: -26 };
 const ROT = -9;
 const MBROKEN: P = { x: 10, y: 20 };
+const CUR_PAIRS = [['cur_cafe', 'cur_mom'], ['cur_regular', 'cur_ex'], ['cur_cafe', 'cur_comp'], ['cur_regular', 'cur_mom'], ['cur_cafe', 'cur_ex']] as const;
 
 function useDrag(start: P, snap: number, onSnap: () => void, scaleVar: '--u' | '--m') {
   const [pos, setPos] = useState<P>(start);
@@ -59,6 +60,13 @@ export default function Hero({ lang }: { lang: Lang }) {
 
   useEffect(() => { if (phase >= 1) { if (!c.done) c.finish(); if (!cm.done) cm.finish(); } }, [phase]); // eslint-disable-line
 
+  const [pair, setPair] = useState(0);
+  useEffect(() => {
+    // one normal + one funny cursor, a new pair on every refresh (5 pairs, then it loops)
+    let n = Math.floor(Math.random() * CUR_PAIRS.length);
+    try { const v = (parseInt(localStorage.getItem('pc-cur-pair') || '-1', 10) + 1) % CUR_PAIRS.length; localStorage.setItem('pc-cur-pair', String(v)); n = v; } catch {}
+    setPair(n);
+  }, []);
   const fixed = phase >= 1;
   const rotOf = (p: P, base: P) => ROT * Math.min(1, Math.hypot(p.x, p.y) / Math.hypot(base.x, base.y));
 
@@ -101,8 +109,8 @@ export default function Hero({ lang }: { lang: Lang }) {
               <path d="M6 6 L 8 22 M6 6 L 21 9" fill="none" stroke="#ff3b30" strokeWidth="2.5" strokeLinecap="round" />
             </svg>
             <Cursor fy={vy} x={505} y={600} color="#ff4fa0" label="karina" />
-            <Cursor fy={vy} x={1080} y={600} color="#ffd84f" label={tr(lang, 'salon')} style={{ animation: 'drift 7s ease-in-out infinite alternate' }} />
-            <Cursor fy={vy} x={1210} y={250} color="#fff4e2" label={tr(lang, 'competitor')} style={{ animation: 'drift 9s ease-in-out -3s infinite alternate' }} />
+            <Cursor fy={vy} x={1080} y={600} color="#ffd84f" label={tr(lang, CUR_PAIRS[pair][0])} style={{ animation: 'drift 7s ease-in-out infinite alternate' }} />
+            <Cursor fy={vy} x={1150} y={250} color="#fff4e2" label={tr(lang, CUR_PAIRS[pair][1])} style={{ animation: 'drift 9s ease-in-out -3s infinite alternate' }} />
           </>
         )}
         <Cursor fy={vy} x={fixed ? 311 : 240} y={fixed ? 717 : 640} color="#7cc4ff" label={tr(lang, 'warsaw')} bubble={fixed ? tr(lang, 'satisfying') : tr(lang, 'love')} style={{ transition: 'left 1.2s, top 1.2s' }} />
