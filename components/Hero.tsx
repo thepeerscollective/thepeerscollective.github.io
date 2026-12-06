@@ -23,6 +23,16 @@ const CUR_NORMAL: [string, string][] = [
   ['the receptionist from the clinic next door', 'recepcjonistka z gabinetu obok'],
   ['a florist (5 am)', 'florystka (o 5 rano)'],
 ];
+// niebieski kursor z dymkiem: [kto en, kto pl, przed en, przed pl, po en, po pl]
+const CUR_TALK: string[][] = [
+  ['you, yesterday', 'ty, wczoraj', "nope, can't leave it like this", 'nie no, tak nie może zostać', 'better already', 'i od razu lepiej'],
+  ['kuba, just opened a bistro', 'kuba, właśnie otworzył bistro', 'i need one of these', 'potrzebuję takiej', 'saved in my notes', 'zapisane w notatkach'],
+  ['the greengrocer lady', 'pani z warzywniaka', 'nice, but crooked', 'ładnie, ale krzywo', "now it's nice", 'no, teraz ładnie'],
+  ['the print shop guy', 'pan z drukarni', 'crooked, fix it', 'krzywe, do poprawki', 'sending to print', 'idzie do druku'],
+  ['your future client', 'twoja przyszła klientka', 'hmm', 'hmm', 'ok, writing an email', 'dobra, piszę maila'],
+  ['font nerd', 'nerd od fontów', 'that kerning…', 'ten kerning…', 'thank you, honestly', 'dzięki, serio'],
+  ['barista before opening', 'barista przed otwarciem', "machine's warming up", 'ekspres się grzeje', "machine's ready, so is the c", 'ekspres gotowy, c też'],
+];
 const CUR_FUNNY: [string, string][] = [
   ['your mom', 'twoja mama'],
   ['your ex (just checking)', 'twój ex (tylko sprawdza)'],
@@ -137,7 +147,7 @@ export default function Hero({ lang }: { lang: Lang }) {
             <Cursor fy={vy} x={1040} y={250} color="#fff4e2" label={CUR_FUNNY[(pair * 3 + 1) % CUR_FUNNY.length][lang === 'en' ? 0 : 1]} style={{ animation: 'drift 9s ease-in-out -3s infinite alternate' }} />
           </>
         )}
-        <Cursor fy={vy} x={fixed ? 311 : 240} y={fixed ? 717 : 640} color="#7cc4ff" label={tr(lang, 'warsaw')} bubble={fixed ? tr(lang, 'satisfying') : tr(lang, 'love')} style={{ transition: 'left 1.2s, top 1.2s' }} />
+        <Cursor fy={vy} x={fixed ? 311 : 240} y={fixed ? 717 : 640} color="#7cc4ff" label={CUR_TALK[(pair * 3 + 2) % CUR_TALK.length][lang === 'en' ? 0 : 1]} bubble={CUR_TALK[(pair * 3 + 2) % CUR_TALK.length][(fixed ? 4 : 2) + (lang === 'en' ? 0 : 1)]} style={{ transition: 'left 1.2s, top 1.2s' }} />
 
         <div className="abs bug" style={{ left: u(fixed ? 1000 : 733), top: vy(fixed ? 640 : 635), fontSize: u(fixed ? 32 : 40), transition: 'left .6s, top .6s, font-size .6s' }}><Strike lang={lang} on={fixed} /></div>
         {fixed && (
