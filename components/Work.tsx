@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { altOf, projects, type Lang } from '@/lib/projects';
 import { tr, href } from '@/lib/i18n';
 import { u } from '@/lib/u';
@@ -12,7 +12,21 @@ const POS = Array.from({ length: 12 }, (_, i) => [300 + (i % 4) * 284, 168 + Mat
 export const CATS: [string, string, string][] = [['eat', 'eat', 'zjeść'], ['out', 'go out', 'wyjść wieczorem'], ['look', 'look good', 'dobrze wyglądać'], ['calm', 'peace of mind', 'mieć spokój'], ['home', 'home', 'mieszkać']];
 const NIGHT = { bg: '#170507', panel: '#1f080c', ink: '#fff4e2', dim: '#9e8a86', sel: 'transparent', ruler: '#24090e' };
 
+// niebieski kursor na płótnie: zmienia się przy każdym odświeżeniu
+const CANVAS_CUR: [string, string][] = [
+  ['your competitor (saving grzywka)', 'konkurencja (zapisuje grzywkę)'],
+  ['a dentist (back on mięta, third time)', 'dentystka (trzeci raz wraca do mięty)'],
+  ['someone opening every single one', 'ktoś, kto otwiera wszystkie po kolei'],
+  ['a cat (hovered over dakdak)', 'kot (najechał na dakdak)'],
+];
+
 export default function Work({ lang }: { lang: Lang }) {
+  const [cc, setCc] = useState(0);
+  useEffect(() => {
+    let n = Math.floor(Math.random() * 4);
+    try { n = (parseInt(localStorage.getItem('pc-canvas-cur') || '-1', 10) + 1) % CANVAS_CUR.length; localStorage.setItem('pc-canvas-cur', String(n)); } catch {}
+    setCc(n);
+  }, []);
   const [hov, setHov] = useState<number | null>(null);
   const [cat, setCat] = useState<string | null>(null);
   const p = hov === null ? null : projects[hov];
@@ -85,7 +99,7 @@ export default function Work({ lang }: { lang: Lang }) {
 
 
 
-        <Cursor x={760} y={432} color="#7cc4ff" label={tr(lang, 'warsaw')} style={{ animation: 'drift 8s ease-in-out infinite alternate' }} />
+        <Cursor x={760} y={432} color="#7cc4ff" label={CANVAS_CUR[cc][lang === 'en' ? 0 : 1]} style={{ animation: 'drift 8s ease-in-out infinite alternate' }} />
         <Cursor x={1196} y={640} color="#ff4fa0" label={tr(lang, 'you')} />
         <p className="abs hint" style={{ left: u(300), top: u(748), color: k.dim }}>{p ? p.hoverLine[lang] : ''}</p>
         <span className="abs zoom" style={{ left: u(1360), top: u(740), background: k.panel, color: k.ink }}>24%</span>

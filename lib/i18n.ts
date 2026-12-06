@@ -14,7 +14,6 @@ const d = {
   lang: ['EN / PL', 'PL / EN'],
   // hero
   bugging: ['this is bugging me.\nfix it?', 'to mnie wkurza.\npoprawisz?'],
-  warsaw: ['someone in warsaw', 'ktoś z warszawy'],
   love: ['love this', 'okej, love this'],
   better: ['better.', 'lepiej.'],
   drag: ['↖ drag the c until it sits right', '↖ przesuń c na swoje miejsce'],
