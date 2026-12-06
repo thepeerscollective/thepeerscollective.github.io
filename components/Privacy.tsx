@@ -45,8 +45,8 @@ const SECTIONS: S[] = [
   {
     h: ['cookies', 'ciasteczka'],
     b: [
-      "none. no analytics, no meta pixel, no ads. the only thing this site remembers is the language you picked, saved in your own browser. that's why there's no cookie banner.",
-      'żadnych. bez analityki, bez piksela mety, bez reklam. jedyne, co strona zapamiętuje, to wybrany język, zapisany w twojej przeglądarce. dlatego nie ma banera cookies.',
+      "none. we count visits with goatcounter, which uses no cookies and keeps no personal data: only which page, where the visit came from and what kind of device. no meta pixel, no ads. the site also remembers the language and currency you picked, saved in your own browser. that's why there's no cookie banner.",
+      'żadnych. wejścia liczymy goatcounterem, który nie używa ciasteczek i nie zbiera danych osobowych: tylko która strona, skąd ktoś przyszedł i z jakiego urządzenia. bez piksela mety, bez reklam. strona pamięta też wybrany język i walutę, zapisane w twojej przeglądarce. dlatego nie ma banera cookies.',
     ],
   },
   {

@@ -2,7 +2,7 @@ import type { Lang } from './projects';
 
 const d = {
   // jedno zdanie, które mówi, co robisz i dla kogo (stopka, google, chatgpt)
-  pitch: ['websites, brands, instagram and photo shoots for businesses that don\'t want to look like everyone else. from the first idea to the last line of code. designed and coded by karina beers, kraków and remote.', 'strony, marki, instagram i sesje zdjęciowe dla firm, które nie chcą wyglądać jak wszyscy. od pomysłu do ostatniej linijki kodu. projektuje i koduje karina beers, kraków i zdalnie.'],
+  pitch: ['websites, brands, instagram and photo shoots for businesses that don\'t want to look like everyone else. web design, brand identity, instagram management and shoot art direction for restaurants, cafés, beauty salons, clinics, law firms, hotels, shops, personal brands and any business that wants to stand out. kraków, all of poland and remote.', 'strony, marki, instagram i sesje zdjęciowe dla firm, które nie chcą wyglądać jak wszyscy. projektowanie stron internetowych, identyfikacja wizualna, prowadzenie instagrama i art direction sesji dla restauracji, kawiarni, salonów beauty, gabinetów, kancelarii, hoteli, sklepów, marek osobistych i każdej firmy, która chce się wyróżnić. kraków, cała polska i zdalnie.'],
   tagline: ['web design & creative direction', 'projektowanie stron i creative direction'],
   // wolne miejsca: zmieniasz liczbę i miesiąc tutaj
   topline: ['december: 2 open spots', 'grudzień: 2 wolne miejsca'],

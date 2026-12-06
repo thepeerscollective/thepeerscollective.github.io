@@ -6,13 +6,14 @@ import '@fontsource/ibm-plex-mono/500.css';
 import '@fontsource/ibm-plex-mono/600.css';
 import '@fontsource/caveat/700.css';
 import './globals.css';
+import Count from '@/components/Count';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://thepeerscollective.com'),
-  title: 'peerscollective | web design & creative direction',
-  description: 'websites, brands, instagram and photo shoots for businesses that don\'t want to look like everyone else. designed and coded by karina beers, kraków and remote.',
+  title: 'peerscollective | web design, branding & instagram, kraków',
+  description: 'web design, brand identity, instagram and photo shoots for businesses that don\'t want to look like everyone else: restaurants, cafés, salons, clinics, law firms, hotels, shops, personal brands. karina beers, kraków and remote.',
   icons: { icon: '/favicon.svg' },
-  openGraph: { title: 'peerscollective', description: 'web design & creative direction. made by karina.', url: 'https://thepeerscollective.com', siteName: 'peerscollective', type: 'website', images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'peerscollective | web design & creative direction' }] },
+  openGraph: { title: 'peerscollective', description: 'web design, branding & instagram. made by karina beers, kraków.', url: 'https://thepeerscollective.com', siteName: 'peerscollective', type: 'website', images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'peerscollective | web design & creative direction' }] },
   twitter: { card: 'summary_large_image', images: ['/og.jpg'] },
 };
 const LD = {
@@ -44,6 +45,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD) }} />
         {children}
+        <Count />
+        <script data-goatcounter="https://peerscollective.goatcounter.com/count" async src="https://gc.zgo.at/count.js" />
       </body>
     </html>
   );
