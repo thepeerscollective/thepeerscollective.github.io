@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next';
 // fonty peers: nagłówki darumadrop one, tekst shantell sans, etykiety martian mono, notatki sedgwick ave display
-import '@fontsource/darumadrop-one/400.css';
 import '@fontsource/shantell-sans/400.css';
 import '@fontsource/shantell-sans/500.css';
 import '@fontsource/shantell-sans/600.css';
