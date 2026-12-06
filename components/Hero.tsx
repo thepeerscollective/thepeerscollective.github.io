@@ -149,7 +149,7 @@ export default function Hero({ lang }: { lang: Lang }) {
             <Cursor fy={vy} x={1040} y={250} color="#fff4e2" label={CUR_FUNNY[(pair * 3 + 1) % CUR_FUNNY.length][lang === 'en' ? 0 : 1]} style={{ animation: 'drift 9s ease-in-out -3s infinite alternate' }} />
           </>
         )}
-        <Cursor fy={vy} x={fixed ? 311 : 240} y={fixed ? 717 : 640} color="#7cc4ff" label={CUR_TALK[(pair * 3 + 2) % CUR_TALK.length][lang === 'en' ? 0 : 1]} bubble={CUR_TALK[(pair * 3 + 2) % CUR_TALK.length][(fixed ? 4 : 2) + (lang === 'en' ? 0 : 1)]} style={{ transition: 'left 1.2s, top 1.2s' }} />
+        <Cursor fy={vy} x={fixed ? 311 : 240} y={fixed ? 717 : 640} color="#7cc4ff" label={CUR_TALK[(pair * 7 + 2) % CUR_TALK.length][lang === 'en' ? 0 : 1]} bubble={CUR_TALK[(pair * 7 + 2) % CUR_TALK.length][(fixed ? 4 : 2) + (lang === 'en' ? 0 : 1)]} style={{ transition: 'left 1.2s, top 1.2s' }} />
 
         <div className="abs bug" style={{ left: u(fixed ? 1000 : 733), top: vy(fixed ? 640 : 635), fontSize: u(fixed ? 32 : 40), transition: 'left .6s, top .6s, font-size .6s' }}><Strike lang={lang} on={fixed} /></div>
         {fixed && (
