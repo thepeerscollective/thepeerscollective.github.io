@@ -119,7 +119,6 @@ export default function CaseStudy({ p, lang }: { p: Project; lang: Lang }) {
         {p.tricks.map((t, i) => (
           <div key={i} className="abs cs-loop" style={{ left: u(520 + i * 290), top: u(1660), width: u(270), height: u(330), background: C.tile, borderColor: ink }}>
             <div className="cs-loopimg" style={{ background: ink + '1f' }}><Loop slug={p.slug} i={i} lang={lang} /></div>
-            <span className="cs-ln">0{i + 1}</span>
             <b style={{ color: ink }}>{t.title[lang]}</b>
             <span style={{ color: dim }}>{t.short[lang]}</span>
           </div>
@@ -163,7 +162,7 @@ export default function CaseStudy({ p, lang }: { p: Project; lang: Lang }) {
         {p.tricks.map((t, i) => (
           <div key={i} className="cs-mloop" style={{ background: C.tile, borderColor: ink }}>
             <div className="cs-mloopimg"><Loop slug={p.slug} i={i} lang={lang} /></div>
-            <div><span className="cs-ln">0{i + 1}</span> <b style={{ color: ink }}>{t.title[lang]}</b><br /><span style={{ color: dim }}>{t.short[lang]}</span></div>
+            <div><b style={{ color: ink }}>{t.title[lang]}</b><br /><span style={{ color: dim }}>{t.short[lang]}</span></div>
           </div>
         ))}
         <a className="cs-mlive" href={p.live} style={{ background: ink, color: bg }}>{tr(lang, 'open_live')}</a>

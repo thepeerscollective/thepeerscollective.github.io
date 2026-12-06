@@ -172,23 +172,23 @@ export default function Contact({ lang }: { lang: Lang }) {
           <h1 className="serif ct-h">{L(lang, 'your place\nis next.', 'twój stolik\nczeka.')}</h1>
           <p className="ct-sub">{L(lang, 'order at the counter. under a minute. the brief happens over coffee.', 'zamawiasz przy ladzie, zajmie ci to minutę. resztę obgadamy przy kawie.')}</p>
 
-          <fieldset><legend>01 · {L(lang, 'who are you?', 'kim jesteś?')}</legend>
+          <fieldset><legend>{L(lang, 'who are you?', 'kim jesteś?')}</legend>
             <div className="chips">
               <Chips opts={WHO} sel={other ? [] : who} onPick={(v) => { setWho(v); setOther(''); }} lang={lang} />
               <input className={'chipin' + (other ? ' on' : '')} value={other} onChange={(e) => { setOther(e.target.value); setWho([]); }} placeholder={L(lang, 'other: type it…', 'inne: wpisz…')} aria-label={L(lang, 'other', 'inne')} />
             </div>
           </fieldset>
-          <fieldset><legend>02 · {L(lang, 'what do you need?', 'czego potrzebujesz?')}</legend><Chips opts={NEED} sel={need} multi onPick={setNeed} lang={lang} /></fieldset>
-          <fieldset><legend>03 · {L(lang, 'budget, roughly', 'budżet, mniej więcej')}<span className="cur-sw sm" role="group" aria-label={L(lang, 'currency', 'waluta')}>{CURS.map((c) => <button key={c.id} type="button" className={cur === c.id ? 'on' : ''} aria-pressed={cur === c.id} onClick={() => setCur(c.id)}>{c.sign}</button>)}</span></legend><Chips opts={BUDGETS} sel={budget} onPick={setBudget} lang={lang} /></fieldset>
-          <fieldset><legend>04 · {L(lang, 'in one sentence: what do you do, what do you need?', 'w jednym zdaniu: co robisz i czego potrzebujesz?')}</legend>
+          <fieldset><legend>{L(lang, 'what do you need?', 'czego potrzebujesz?')}</legend><Chips opts={NEED} sel={need} multi onPick={setNeed} lang={lang} /></fieldset>
+          <fieldset><legend>{L(lang, 'budget, roughly', 'budżet, mniej więcej')}<span className="cur-sw sm" role="group" aria-label={L(lang, 'currency', 'waluta')}>{CURS.map((c) => <button key={c.id} type="button" className={cur === c.id ? 'on' : ''} aria-pressed={cur === c.id} onClick={() => setCur(c.id)}>{c.sign}</button>)}</span></legend><Chips opts={BUDGETS} sel={budget} onPick={setBudget} lang={lang} /></fieldset>
+          <fieldset><legend>{L(lang, 'in one sentence: what do you do, what do you need?', 'w jednym zdaniu: co robisz i czego potrzebujesz?')}</legend>
             <textarea value={line} onChange={(e) => setLine(e.target.value)} rows={2} maxLength={280} placeholder={L(lang, 'we make the best pierogi in kazimierz and nobody knows. we need a site that shows it.', 'robimy najlepsze pierogi na kazimierzu i nikt o tym nie wie. potrzebujemy strony, która to pokaże.')} />
             <div className="ct-rec">
               {rec === 'off' && <button type="button" className="chipb" onClick={startRec}>🎙&nbsp; {L(lang, 'or record 30 s', 'albo nagraj 30 s')}</button>}
-              {rec === 'rec' && <button type="button" className="chipb on rec" onClick={() => mr.current?.stop()}>● {L(lang, 'stop', 'stop')} · {30 - secs} s</button>}
+              {rec === 'rec' && <button type="button" className="chipb on rec" onClick={() => mr.current?.stop()}>● {L(lang, 'stop', 'stop')} ({30 - secs} s)</button>}
               {rec === 'done' && <><audio src={audioUrl} controls /><button type="button" className="chipb" onClick={() => { blob.current = null; setRec('off'); }}>{L(lang, 'record again', 'nagraj jeszcze raz')}</button></>}
             </div>
           </fieldset>
-          <fieldset><legend>05 · {L(lang, "let's talk", 'pogadajmy')}</legend>
+          <fieldset><legend>{L(lang, "let's talk", 'pogadajmy')}</legend>
             <div className="chips"><Chips opts={TALK} sel={talk} onPick={setTalk} lang={lang} /><span className="ct-mailnote">{L(lang, 'email = no time slot, we reply in writing', 'mail = bez umawiania, po prostu odpiszemy')}</span></div>
             {!isMail && (
               <div className="chips" style={{ marginTop: 10 }}>
@@ -197,7 +197,7 @@ export default function Contact({ lang }: { lang: Lang }) {
               </div>
             )}
           </fieldset>
-          <fieldset><legend>06 · {L(lang, 'where do we reply?', 'gdzie odpisać?')}</legend>
+          <fieldset><legend>{L(lang, 'where do we reply?', 'gdzie odpisać?')}</legend>
             <input className="ct-reply" value={reply} onChange={(e) => setReply(e.target.value)} placeholder={L(lang, 'mail, phone or @instagram', 'mail, telefon albo @instagram')} required />
           </fieldset>
           <label className="ct-hp" aria-hidden="true">leave this empty<input tabIndex={-1} autoComplete="off" name="company_website_hp" value={honey} onChange={(e) => setHoney(e.target.value)} /></label>
@@ -210,7 +210,7 @@ export default function Contact({ lang }: { lang: Lang }) {
           <div className="ct-printer" aria-hidden />
           <div className="ct-rcpt">
             <span className="rc-brand">peerscollective</span>
-            <span className="rc-order">{L(lang, `order nº ${no}   ·   table 2`, `zamówienie nº ${no}   ·   stolik 2`)}</span>
+            <span className="rc-order">{L(lang, `order nº ${no}      table 2`, `zamówienie nº ${no}      stolik 2`)}</span>
             <span className="rc-dash" />
             {lines.length ? lines.map((l) => <span key={l} className="ct-l">{l}</span>) : <span className="ct-l ghost">1 x  …</span>}
             {bud && <span className="ct-l">{L(lang, 'budget', 'budżet')}      {T(bud)}</span>}
@@ -241,7 +241,7 @@ function Sent({ lang, no }: { lang: Lang; no: string }) {
         <p className="serif sent-word" aria-hidden>peers<span className={'sent-c' + (fixed ? ' ok' : '')}>c</span>ollective</p>
         <div style={{ position: 'absolute', inset: 0, ['--u' as string]: 'calc(100vw / 1440)' }}><Confetti on={fixed} /></div>
         <p className="sent-sub">{L(lang, 'we reply within 24 h. usually faster.', 'odpisujemy w 24 h. zwykle szybciej.')}</p>
-        <span className="sent-stub">nº {no} · {L(lang, 'sent', 'wysłane')}</span>
+        <span className="sent-stub">nº {no}, {L(lang, 'sent', 'wysłane')}</span>
         <Link className="sent-back" href={href(lang, '/') + '#work'}>{L(lang, 'back to the canvas', 'wróć do projektów')}</Link>
       </div>
     </main>

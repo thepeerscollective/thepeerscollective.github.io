@@ -28,19 +28,19 @@ export default function Work({ lang }: { lang: Lang }) {
         <div className="abs layers" style={{ left: u(24), top: u(24), width: u(232), height: u(756), background: k.panel }}>
           <p className="lh" style={{ color: k.ink }}>{tr(lang, 'layers')}</p>
           <ul>
-            <li style={{ color: k.ink }}>▾ {tr(lang, 'nav_work')}<span style={{ color: k.dim }}>👁</span></li>
+            <li style={{ color: k.ink }}>▾ {tr(lang, 'nav_work')}</li>
             {projects.map((q, i) => (
               <li key={q.slug} style={{ color: k.ink, background: hov === i ? hexA(k.ink, 0.15) : undefined }}>
                 <Link href={href(lang, `/work/${q.slug}/`)} onMouseEnter={() => setHov(i)} onMouseLeave={() => setHov(null)} onFocus={() => setHov(i)} onBlur={() => setHov(null)}>
                   &nbsp;&nbsp;◻ {q.name}
                 </Link>
-                <span style={{ color: k.dim }}>👁</span>
+                
               </li>
             ))}
-            <li style={{ color: k.ink, opacity: .6 }}><Link href={href(lang, '/contact/')}>&nbsp;&nbsp;◻ {lang === 'pl' ? 'twój projekt' : 'your project'}</Link><span style={{ color: k.dim }}>👁</span></li>
-            <li style={{ color: k.ink }}><Link href={href(lang, '/about/')}>▸ {tr(lang, 'nav_about')}</Link><span style={{ color: k.dim }}>👁</span></li>
-            <li style={{ color: k.ink }}><Link href={href(lang, '/offer/')}>▸ {tr(lang, 'nav_offer')}</Link><span style={{ color: k.dim }}>👁</span></li>
-            <li style={{ color: k.ink }}><Link href={href(lang, '/contact/')}>▸ {tr(lang, 'nav_contact')}</Link><span style={{ color: k.dim }}>👁</span></li>
+            <li style={{ color: k.ink, opacity: .6 }}><Link href={href(lang, '/contact/')}>&nbsp;&nbsp;◻ {lang === 'pl' ? 'twój projekt' : 'your project'}</Link></li>
+            <li style={{ color: k.ink }}><Link href={href(lang, '/about/')}>▸ {tr(lang, 'nav_about')}</Link></li>
+            <li style={{ color: k.ink }}><Link href={href(lang, '/offer/')}>▸ {tr(lang, 'nav_offer')}</Link></li>
+            <li style={{ color: k.ink }}><Link href={href(lang, '/contact/')}>▸ {tr(lang, 'nav_contact')}</Link></li>
           </ul>
         </div>
 
@@ -61,14 +61,14 @@ export default function Work({ lang }: { lang: Lang }) {
           return (
             <div key={q.slug}>
               <p className="abs tlabel" style={{ left: u(x), top: u(y - 20), width: u(TW), color: hov === null || on ? (hov === null ? '#9e8a86' : k.ink) : k.dim, opacity: off ? 0.25 : 1 }}>
-                {q.name} · {q.where[lang]}
+                {q.name}, {q.where[lang]}
               </p>
               <Link
                 href={href(lang, `/work/${q.slug}/`)}
                 className={'abs thumb' + (on ? ' on' : '') + (cat && !off ? ' hit' : '') + (off ? ' off' : '')}
                 style={{ left: u(x), top: u(y), width: u(TW), height: u(TH), outlineColor: k.sel === 'transparent' ? k.ink : k.sel }}
                 onMouseEnter={() => setHov(i)} onMouseLeave={() => setHov(null)} onFocus={() => setHov(i)} onBlur={() => setHov(null)}
-                aria-label={`${q.name} · ${q.where[lang]}`}
+                aria-label={`${q.name}, ${q.where[lang]}`}
               >
                 <img src={q.shot.replace('.webp', '-t.webp')} alt="" loading="lazy" />
               </Link>
@@ -78,7 +78,7 @@ export default function Work({ lang }: { lang: Lang }) {
 
         {(() => { const [x, y] = POS[projects.length] ?? POS[11]; return (
           <div>
-            <p className="abs tlabel" style={{ left: u(x), top: u(y - 20), color: hov === null ? '#9e8a86' : k.dim }}>{lang === 'pl' ? 'twój projekt · ?' : 'your project · ?'}</p>
+            <p className="abs tlabel" style={{ left: u(x), top: u(y - 20), color: hov === null ? '#9e8a86' : k.dim }}>{lang === 'pl' ? 'twój projekt?' : 'your project?'}</p>
             <Link href={href(lang, '/contact/')} className="abs thumb yours" style={{ left: u(x), top: u(y), width: u(TW), height: u(TH), borderColor: hov === null ? '#9e8a86' : k.dim, color: hov === null ? '#9e8a86' : k.dim }}>[ + {lang === 'pl' ? 'twój projekt tutaj' : 'your project here'} ]</Link>
           </div>
         ); })()}

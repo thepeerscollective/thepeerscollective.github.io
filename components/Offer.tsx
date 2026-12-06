@@ -93,10 +93,10 @@ export default function Offer({ lang }: { lang: Lang }) {
 
         <div className={'rcpts' + (printed ? ' printed' : '')} ref={ref}>
           {RECEIPTS.map((r, i) => (
-            <Link key={r.n} href={href(lang, '/contact/') + `?pkg=${r.n}`} className="rcpt" style={{ animationDelay: `${i * 0.35}s` }} aria-label={`${T(r.t)} · ${from(r.total)}`}>
+            <Link key={r.n} href={href(lang, '/contact/') + `?pkg=${r.n}`} className="rcpt" style={{ animationDelay: `${i * 0.35}s` }} aria-label={`${T(r.t)}, ${from(r.total)}`}>
               {r.badge && <span className="rc-badge">{L(lang, 'most picked', 'najczęściej wybierane')}</span>}
               <span className="rc-brand">peerscollective</span>
-              <span className="rc-order">{L(lang, `order nº ${r.n}  ·  table ${i + 1}`, `zamówienie nº ${r.n}  ·  stolik ${i + 1}`)}</span>
+              <span className="rc-order">{L(lang, `order nº ${r.n}     table ${i + 1}`, `zamówienie nº ${r.n}     stolik ${i + 1}`)}</span>
               <span className="rc-dash" />
               <span className="serif rc-t">{T(r.t)}</span>
               <span className="rc-s">{T(r.s)}</span>

@@ -61,11 +61,10 @@ export default function Hero({ lang }: { lang: Lang }) {
 
   const fixed = phase >= 1;
   const rotOf = (p: P, base: P) => ROT * Math.min(1, Math.hypot(p.x, p.y) / Math.hypot(base.x, base.y));
-  const toast = tr(lang, 'perfect');
 
   return (
     <section className="hero" aria-label="peerscollective">
-      <h1 className="sr">peerscollective · {tr(lang, 'tagline')}</h1>
+      <h1 className="sr">peerscollective, {tr(lang, 'tagline')}</h1>
       {/* ---------- desktop ---------- */}
       <div className="stage hero-d desk-only">
         <Rulers />
@@ -74,7 +73,7 @@ export default function Hero({ lang }: { lang: Lang }) {
         <div className="abs guide-y" style={{ left: u(24), top: vy(188), width: u(1416) }} aria-hidden />
         <div className="abs pinkmark" style={{ left: u(411), top: 0, width: u(2), height: u(24) }} aria-hidden />
         <div className="abs pinkmark" style={{ left: 0, top: vy(187), width: u(24), height: u(2) }} aria-hidden />
-        <div className="abs coord" style={{ left: u(420), top: vy(196) }} aria-hidden>x 412 · y 188</div>
+        <div className="abs coord" style={{ left: u(420), top: vy(196) }} aria-hidden>x 412  y 188</div>
         <TopNav lang={lang} />
 
         <div className="abs word" style={{ left: u(150), top: vy(300) }} aria-hidden>peer<span className="kern-s">s</span></div>
@@ -111,7 +110,6 @@ export default function Hero({ lang }: { lang: Lang }) {
 
         {fixed && (
           <>
-            <div key={boom} className="abs toast" style={{ left: '50%', top: vy(232), transform: 'translateX(-50%)' }} role="status">{toast}</div>
             <Confetti on key={'c' + boom} />
             <p className="abs subline" style={{ left: 0, width: '100%', top: vy(560) }}>
               {tr(lang, 'tagline')}
@@ -133,12 +131,11 @@ export default function Hero({ lang }: { lang: Lang }) {
         <div className="mruler" aria-hidden />
         <div className="mgrid" aria-hidden>{[16, 112, 208, 304].map((x) => <i key={x} style={{ left: m(x) }} />)}</div>
         <header className="mh-top">
-          <p className="mtop">karina · peerscollective</p>
+          <p className="mtop">{tr(lang, 'topline')}</p>
           <LangSwitch lang={lang} className="mlang" />
           <MobMenu lang={lang} />
         </header>
         <div className="mh-mid">
-          <div className="mh-toast">{fixed && <div key={'m' + boom} className="toast mtoast" role="status">{tr(lang, 'perfect')}</div>}</div>
           <div className="mh-words">
             <span className="mword" aria-hidden>peer<span className="kern-s">s</span></span>
             <span className="mword mline2">

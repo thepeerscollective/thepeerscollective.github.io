@@ -25,7 +25,7 @@ export default function About({ lang }: { lang: Lang }) {
   const groups = [
     { h: L(lang, 'what i do', 'co robię'), items: ['creative direction', L(lang, 'websites (figma → code)', 'strony (figma → kod)'), L(lang, 'branding + packaging', 'branding + opakowania'), L(lang, 'photo shoots + art direction', 'sesje zdjęciowe + art direction')] },
     { h: L(lang, 'how i work', 'jak pracuję'), items: [L(lang, 'figma → you approve → code', 'figma → akceptujesz → kod')] },
-    { h: L(lang, 'tools', 'narzędzia'), items: ['figma · photoshop · lightroom · next.js', 'higgsfield · meta ads'] },
+    { h: L(lang, 'tools', 'narzędzia'), items: ['figma, photoshop, lightroom, next.js', 'higgsfield, meta ads'] },
     { h: L(lang, 'the crew', 'ekipa'), items: [L(lang, 'photographer + people picked per project', 'fotograf + ludzie dobierani pod projekt')] },
     { h: L(lang, 'languages: polish, english', 'języki: polski, angielski'), items: [] },
   ];
