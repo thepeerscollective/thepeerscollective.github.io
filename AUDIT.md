@@ -12,3 +12,13 @@ przy każdym projekcie, po kolei:
 8. anti ai slop: kropki-separatory, emoji jako ikony, numerowanie bez sensu, poświata, ogólne hasła, stock, fade-up wszędzie, karty w kartach
 
 kolejność: heavy cream → gnam → dakdak → grzywka → mięta → karta → lipińska kruk → zakład 58 → moduł → radiowa 58 → pod zegarem
+
+## naturalny polski (każdy tekst PL)
+
+źródło: https://github.com/robtar97/polish-writing-skills (skill natural-polish-writing). w skrócie:
+- najpierw sens, potem styl: nie zmieniać faktów, liczb, godzin, cen, nazw
+- bez pustych ozdobników (kluczowy, kompleksowy, innowacyjny, warto zauważyć)
+- bez kalek z angielskiego, naturalne związki wyrazów (nie „zrobić decyzję”)
+- polskie cudzysłowy „…”, nagłówki zdaniem (wielka tylko pierwsza litera), „nr” zamiast „nº”
+- forma neutralna płciowo, gdy nie wiemy, kto czyta (nie „sama zmieniasz”)
+- zachować głos marki: małe litery, żart, luz

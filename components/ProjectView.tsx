@@ -143,7 +143,7 @@ function Steal({ p, lang, onClose, mobile }: { p: Project; lang: Lang; onClose: 
       </div>
       <div className="st-body">
         <h2 className="serif" style={{ color: title }}>{tr(lang, 'steal')}</h2>
-        <p className="st-sub" style={{ color: C.body }}>{tr(lang, 'steal_sub')} {p.slug === 'grzywka' && lang === 'pl' ? 'grzywce' : p.name}.</p>
+        <p className="st-sub" style={{ color: C.body }}>{tr(lang, 'steal_sub')} {p.name}.</p>
         <div className="st-loop" style={{ background: C.soft }}><LoopCycle slug={p.slug} lang={lang} /></div>
         {p.tricks.map((t, i) => (
           <div key={i} className="st-row" style={{ borderTopColor: i ? hexa(title, 0.15) : 'transparent' }}>

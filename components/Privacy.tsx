@@ -8,7 +8,7 @@ import SiteBar from './SiteBar';
 type S = { h: [string, string]; b: [string, string] };
 const SECTIONS: S[] = [
   {
-    h: ['who looks after your data', 'kto dba o twoje dane'],
+    h: ['who looks after your data', 'kto odpowiada za twoje dane'],
     b: [
       'karina beers (peerscollective), the person who runs this site. any question about your data: hello@thepeerscollective.com.',
       'karina beers (peerscollective), czyli osoba, która prowadzi tę stronę. pytania o twoje dane: hello@thepeerscollective.com.',
@@ -46,7 +46,7 @@ const SECTIONS: S[] = [
     h: ['cookies', 'ciasteczka'],
     b: [
       "none. we count visits with goatcounter, which uses no cookies and keeps no personal data: only which page, where the visit came from and what kind of device. no meta pixel, no ads. the site also remembers the language and currency you picked, saved in your own browser. that's why there's no cookie banner.",
-      'żadnych. wejścia liczymy goatcounterem, który nie używa ciasteczek i nie zbiera danych osobowych: tylko która strona, skąd ktoś przyszedł i z jakiego urządzenia. bez piksela mety, bez reklam. strona pamięta też wybrany język i walutę, zapisane w twojej przeglądarce. dlatego nie ma banera cookies.',
+      'żadnych. wejścia liczymy goatcounterem, który nie używa ciasteczek i nie zbiera danych osobowych: tylko która strona, skąd ktoś przyszedł i z jakiego urządzenia. bez piksela mety, bez reklam. strona pamięta też wybrany język i walutę, zapisane w twojej przeglądarce. dlatego nie ma banera o ciasteczkach.',
     ],
   },
   {

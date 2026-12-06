@@ -130,7 +130,7 @@ export default function Contact({ lang }: { lang: Lang }) {
     if (honey) { setState('sent'); return; } // a bot filled the hidden field: pretend, send nothing
     setState('sending');
     const data: Record<string, string> = {
-      _subject: `nowe zamówienie nº ${no} · ${whoTxt || '?'}`,
+      _subject: `nowe zamówienie nr ${no} · ${whoTxt || '?'}`,
       _template: 'box',
       _captcha: 'false',
       'kto / who': whoTxt,
@@ -160,7 +160,7 @@ export default function Contact({ lang }: { lang: Lang }) {
     }
   };
 
-  const mailto = `mailto:hello@thepeerscollective.com?subject=${encodeURIComponent('zamówienie nº ' + no)}&body=${encodeURIComponent([...lines, bud ? 'budżet: ' + T(bud) : '', talkO ? T(talkO) + ' ' + (slotTxt || '') : '', '', line, '', reply].filter(Boolean).join('\n'))}`;
+  const mailto = `mailto:hello@thepeerscollective.com?subject=${encodeURIComponent('zamówienie nr ' + no)}&body=${encodeURIComponent([...lines, bud ? 'budżet: ' + T(bud) : '', talkO ? T(talkO) + ' ' + (slotTxt || '') : '', '', line, '', reply].filter(Boolean).join('\n'))}`;
 
   if (state === 'sent') return <Sent lang={lang} no={no} />;
 
@@ -210,7 +210,7 @@ export default function Contact({ lang }: { lang: Lang }) {
           <div className="ct-printer" aria-hidden />
           <div className="ct-rcpt">
             <span className="rc-brand">peerscollective</span>
-            <span className="rc-order">{L(lang, `order nº ${no}      table 2`, `zamówienie nº ${no}      stolik 2`)}</span>
+            <span className="rc-order">{L(lang, `order nº ${no}      table 2`, `zamówienie nr ${no}      stolik 2`)}</span>
             <span className="rc-dash" />
             {lines.length ? lines.map((l) => <span key={l} className="ct-l">{l}</span>) : <span className="ct-l ghost">1 x  …</span>}
             {bud && <span className="ct-l">{L(lang, 'budget', 'budżet')}      {T(bud)}</span>}
@@ -241,7 +241,7 @@ function Sent({ lang, no }: { lang: Lang; no: string }) {
         <p className="serif sent-word" aria-hidden>peers<span className={'sent-c' + (fixed ? ' ok' : '')}>c</span>ollective</p>
         <div style={{ position: 'absolute', inset: 0, ['--u' as string]: 'calc(100vw / 1440)' }}><Confetti on={fixed} /></div>
         <p className="sent-sub">{L(lang, 'we reply within 24 h. usually faster.', 'odpisujemy w 24 h. zwykle szybciej.')}</p>
-        <span className="sent-stub">nº {no}, {L(lang, 'sent', 'wysłane')}</span>
+        <span className="sent-stub">{L(lang, 'nº', 'nr')} {no}, {L(lang, 'sent', 'wysłane')}</span>
         <Link className="sent-back" href={href(lang, '/') + '#work'}>{L(lang, 'back to the canvas', 'wróć do projektów')}</Link>
       </div>
     </main>

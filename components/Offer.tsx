@@ -11,12 +11,12 @@ type R = { n: string; t: [string, string]; s: [string, string]; lines: [string, 
 const RECEIPTS: R[] = [
   {
     n: '01', t: ['the starter', 'przystawka'], s: ['design + code, made for you', 'projekt + kod, szyte na miarę'],
-    lines: [['design in figma first. you approve', 'najpierw projekt w figmie do akceptacji'], ['interactions + details made for you', 'animacje i detale szyte na miarę'], ['up to 5 pages, mobile, EN + PL', 'do 5 podstron, wersja na telefon, PL + EN'], ['a panel: edit menu, prices, photos', 'panel: sama zmieniasz menu, ceny, foto'], ['google basics + business profile', 'podstawy seo + wizytówka w google'], ['help with domain + hosting', 'pomoc z domeną i hostingiem'], ['30 days of fixes + 30 min training', '30 dni poprawek + 30 min szkolenia']],
+    lines: [['design in figma first. you approve', 'najpierw projekt w figmie do akceptacji'], ['interactions + details made for you', 'animacje i detale szyte na miarę'], ['up to 5 pages, mobile, EN + PL', 'do 5 podstron, wersja na telefon, PL + EN'], ['a panel: edit menu, prices, photos', 'panel: menu, ceny i zdjęcia zmieniasz samodzielnie'], ['google basics + business profile', 'podstawy seo + wizytówka w google'], ['help with domain + hosting', 'pomoc z domeną i hostingiem'], ['30 days of fixes + 30 min training', '30 dni poprawek + 30 min szkolenia']],
     total: 'starter', time: ['2-4 weeks', '2-4 tyg.'],
   },
   {
     n: '02', t: ['the main course', 'danie główne'], s: ['brand + website', 'marka + strona'], badge: true,
-    lines: [['everything in 01', 'wszystko z 01'], ['logo, colours, type, mini brand book', 'logo, kolory, fonty, mini księga marki'], ['print: menu + QR menu, cards, stickers', 'druk: menu + QR, wizytówki, naklejki'], ['packaging: box, cup, bag', 'opakowania: pudełko, kubek, torba'], ['social files: avatar, covers', 'grafiki na social: avatar, okładki']],
+    lines: [['everything in 01', 'wszystko z 01'], ['logo, colours, type, mini brand book', 'logo, kolory, fonty, mini księga marki'], ['print: menu + QR menu, cards, stickers', 'druk: menu + QR, wizytówki, naklejki'], ['packaging: box, cup, bag', 'opakowania: pudełko, kubek, torba'], ['social files: avatar, covers', 'grafiki do social mediów: awatar, okładki']],
     total: 'main', time: ['3-6 weeks', '3-6 tyg.'],
   },
   {
@@ -26,17 +26,17 @@ const RECEIPTS: R[] = [
   },
 ];
 const ADDONS: [string, string, string, string][] = [
-  ['the feed, monthly', 'prowadzenie feedu co miesiąc', 'feed', '/m'],
+  ['the feed, monthly', 'prowadzenie instagrama co miesiąc', 'feed', '/m'],
   ['a photo shoot', 'sesja zdjęciowa', 'shoot', ''],
   ['website texts, EN / PL', 'teksty na stronę, PL / EN', 'texts', ''],
   ['another language or page', 'kolejny język albo podstrona', 'page', ''],
   ['online booking (yours or linked)', 'rezerwacje online (własne lub podpięte)', 'booking', '='],
   ['online orders / small shop', 'zamówienia online / mały sklep', 'shop', ''],
   ['care after launch', 'opieka po starcie', 'care', '/m'],
-  ['social animations', 'animacje na social', 'anim', ''],
+  ['social animations', 'animacje do social mediów', 'anim', ''],
   ['merch', 'merch', 'merch', ''],
   ['sign / shop window', 'szyld / witryna', 'sign', ''],
-  ['express mode', 'tryb express', '+20%', 'x'],
+  ['express mode', 'tryb ekspresowy', '+20%', 'x'],
 ];
 const STEPS: [string, string, string, string][] = [
   ['brief', 'brief', 'we talk for 15 minutes, over coffee or a call.', 'gadamy 15 minut, przy kawie albo przez telefon.'],
@@ -85,7 +85,7 @@ export default function Offer({ lang }: { lang: Lang }) {
       <SiteBar lang={lang} on="offer" />
       <div className="pg-in">
         <h1 className="serif of-h">{L(lang, 'the menu.', 'menu.')}</h1>
-        <p className="of-sub pre">{L(lang, 'three ways to work with us. prices start here, the exact quote comes after the brief.\neverything we earn right now goes to my mom\'s home renovation.', 'trzy opcje do wyboru. ceny to punkt wyjścia, dokładną wycenę dostajesz po rozmowie.\nkażda złotówka, którą teraz zarabiamy, idzie na remont domu mojej mamy.')}</p>
+        <p className="of-sub pre">{L(lang, 'three ways to work with us. prices start here, the exact quote comes after the brief.\neverything we earn right now goes to my mom\'s home renovation.', 'trzy opcje do wyboru. ceny to punkt wyjścia, dokładną wycenę dostajesz po rozmowie.\nkażda złotówka, którą teraz zarobię, idzie na remont domu mojej mamy.')}</p>
 
         <div className="cur-sw" role="group" aria-label={L(lang, 'currency', 'waluta')}>
           {CURS.map((c) => <button key={c.id} type="button" className={cur === c.id ? 'on' : ''} aria-pressed={cur === c.id} onClick={() => setCur(c.id)}>{c.sign}</button>)}
@@ -96,7 +96,7 @@ export default function Offer({ lang }: { lang: Lang }) {
             <Link key={r.n} href={href(lang, '/contact/') + `?pkg=${r.n}`} className="rcpt" style={{ animationDelay: `${i * 0.35}s` }} aria-label={`${T(r.t)}, ${from(r.total)}`}>
               {r.badge && <span className="rc-badge">{L(lang, 'most picked', 'najczęściej wybierane')}</span>}
               <span className="rc-brand">peerscollective</span>
-              <span className="rc-order">{L(lang, `order nº ${r.n}     table ${i + 1}`, `zamówienie nº ${r.n}     stolik ${i + 1}`)}</span>
+              <span className="rc-order">{L(lang, `order nº ${r.n}     table ${i + 1}`, `zamówienie nr ${r.n}     stolik ${i + 1}`)}</span>
               <span className="rc-dash" />
               <span className="serif rc-t">{T(r.t)}</span>
               <span className="rc-s">{T(r.s)}</span>

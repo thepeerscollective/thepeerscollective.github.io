@@ -80,7 +80,7 @@ export const projects: Project[] = [
     tricks: [
       { title: t('the croissant sleeps', 'croissant śpi'), desc: t('after 18:00 the hero croissant dozes off. the bakery is closed and the site knows it.', 'po 18:00 croissant zasypia. piekarnia jest zamknięta i strona o tym wie.'), short: t('after 18:00', 'po 18:00'), img: '/a/croissant.webp' },
       { title: t('write on the cake', 'napisz na torcie'), desc: t('type a message, the piping bag follows your letters across the cake.', 'wpisujesz życzenia, a rękaw cukierniczy pisze je na torcie.'), short: t('the piping bag follows', 'rękaw pisze za ciebie'), img: '/a/box.webp' },
-      { title: t('out 4 min ago', 'z pieca 4 min temu'), desc: t('a live "fresh out of the oven" timer. the reason to come in now, not tomorrow.', 'licznik "prosto z pieca" na żywo. powód, żeby przyjść teraz, a nie jutro.'), short: t('the reason to come now', 'powód, żeby przyjść teraz'), img: '/a/cup.webp' },
+      { title: t('out 4 min ago', 'z pieca 4 min temu'), desc: t('a live "fresh out of the oven" timer. the reason to come in now, not tomorrow.', 'licznik „prosto z pieca” na żywo. powód, żeby przyjść teraz, a nie jutro.'), short: t('the reason to come now', 'powód, żeby przyjść teraz'), img: '/a/cup.webp' },
     ],
     stealNote: t('opens 0.25s after the site,\noverlapping it a bit', 'otwiera się 0,25 s po stronie,\ntrochę na nią nachodząc'),
     stealNotePos: { x: 780, y: 680, r: -3 },
@@ -90,7 +90,7 @@ export const projects: Project[] = [
     ],
     inspectNotes: [
       { x: 70, y: 410, r: -2, text: t('the croissant is the hero.\nno slider, no stock photo', 'croissant jest bohaterem.\nbez slidera, bez stocka') },
-      { x: 960, y: 575, r: -2, text: t('"out 4 min ago" =\nthe reason to come NOW', '"z pieca 4 min temu" =\npowód, żeby przyjść TERAZ') },
+      { x: 960, y: 575, r: -2, text: t('"out 4 min ago" =\nthe reason to come NOW', '„z pieca 4 min temu” =\npowód, żeby przyjść TERAZ') },
       { x: 1120, y: 236, r: 0, text: t('red from the butter wrapper.\nnot a pantone, a wrapper.', 'czerwień z papierka od masła.\nnie pantone, papierek.') },
       { x: 360, y: 650, r: -2, text: t('the nav is a tray,\nlike the counter', 'menu to taca,\njak na ladzie') },
     ],
@@ -144,7 +144,7 @@ export const projects: Project[] = [
       { title: t('take a number', 'weź numerek'), desc: t('pull a ticket like at the deli counter, then book your table.', 'bierzesz numerek jak w mięsnym i rezerwujesz stolik.'), short: t('like at the deli counter', 'jak w mięsnym'), img: '/a/gn-s1.webp' },
       { title: t('the nav is a ticket rail', 'menu wisi jak bloczki w kuchni'), desc: t('menu, prenota, la storia, dove: hung like comandas in the kitchen.', 'menu, prenota, la storia, dove: wiszą jak bloczki zamówień w kuchni.'), short: t('comandas in the kitchen', 'bloczki w kuchni'), img: '/a/gn-s2.webp' },
     ],
-    stealNote: t('the bits people screenshot.\nthen: "make it mine"', 'rzeczy, które ludzie screenują.\npotem: "chcę taki"'),
+    stealNote: t('the bits people screenshot.\nthen: "make it mine"', 'rzeczy, które ludzie screenują.\npotem: „chcę taki”'),
     stealNotePos: { x: 640, y: 360, r: -3 },
     vsNotes: [
       { x: 770, y: 320, r: -3, text: t('the nav = order tickets\non a rail', 'menu = bloczki zamówień\nna szynie') },
@@ -201,7 +201,7 @@ export const projects: Project[] = [
       { title: t('live pick-up counter', 'numerek do odbioru na żywo'), desc: t('the order number ticks up like the screen at the counter.', 'numer zamówienia rośnie jak na ekranie przy ladzie.'), short: t('ticks up like at the counter', 'rośnie jak przy ladzie'), img: '/a/dk-s2.webp' },
       { title: t('2am photo booth', 'fotobudka o 2 w nocy'), desc: t('strip photos from the booth, developing as you scroll.', 'paski zdjęć z fotobudki wywołują się, kiedy przewijasz.'), short: t('strips develop as you scroll', 'zdjęcia wywołują się przy przewijaniu'), img: '/a/dk-s1.webp' },
     ],
-    stealNote: t('the bits people screenshot.\nthen: "make it mine"', 'rzeczy, które ludzie screenują.\npotem: "chcę taki"'),
+    stealNote: t('the bits people screenshot.\nthen: "make it mine"', 'rzeczy, które ludzie screenują.\npotem: „chcę taki”'),
     stealNotePos: { x: 720, y: 240, r: -3 },
     vsNotes: [
       { x: 760, y: 120, r: -3, text: t('a live counter.\nfeels open right now', 'licznik na żywo.\nod razu wiesz, że otwarte') },
@@ -237,7 +237,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'grzywka',
-    outcome: t('The cuts are on the site, so you show the fringe you want instead of describing it.', 'Cięcia są na stronie, więc pokazujesz grzywkę, zamiast ją opisywać.'),
+    outcome: t('The cuts are on the site, so you show the fringe you want instead of describing it.', 'Fryzury są na stronie, więc pokazujesz palcem grzywkę, zamiast ją opisywać.'),
     cats: ['look'],
     n: 4,
     name: 'grzywka',
@@ -257,7 +257,7 @@ export const projects: Project[] = [
       { title: t('the lookbook flips', 'lookbook jak gazeta'), desc: t('scroll and the 10 looks turn like magazine pages.', 'przewijasz, a 10 fryzur przewraca się jak strony gazety.'), short: t('10 looks, magazine pages', '10 fryzur, strony gazety'), img: '/a/gz-s2.webp' },
       { title: t('10 new cuts!', '10 nowych fryzur!'), desc: t('a burst sticker, a barcode, a flip phone: the whole y2k teen mag.', 'naklejka „nowość!”, kod kreskowy, telefon z klapką: czyste bravo girl z 2003.'), short: t('burst, barcode, flip phone', 'naklejka, kod kreskowy, klapka'), img: '/a/gz-s3.webp' },
     ],
-    stealNote: t('the bits people screenshot.\nthen: "make it mine"', 'rzeczy, które ludzie screenują.\npotem: "chcę taki"'),
+    stealNote: t('the bits people screenshot.\nthen: "make it mine"', 'rzeczy, które ludzie screenują.\npotem: „chcę taki”'),
     stealNotePos: { x: 340, y: 590, r: -3, color: '#ffffff' },
     vsNotes: [
       { x: 1230, y: 130, r: -3, text: t('cut her fringe.\nreally.', 'obetnij jej grzywkę.\nserio.') },
@@ -294,7 +294,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'mieta',
-    outcome: t('Prices before treatment and a visit booked in three taps, no phone call.', 'Ceny przed leczeniem i wizyta w trzy kliknięcia, bez dzwonienia.'),
+    outcome: t('Prices before treatment and a visit booked in three taps, no phone call.', 'Cenę znasz przed leczeniem, a wizytę umawiasz w trzy kliknięcia, bez dzwonienia.'),
     cats: ['look', 'calm'],
     n: 5,
     name: 'mięta',
@@ -313,11 +313,11 @@ export const projects: Project[] = [
     noteBg: 'rgba(238,244,239,.86)',
     swatchAt: [72, 128],
     tricks: [
-      { title: t("the drill goes quiet", "wiertło cichnie"), desc: t("play the drill, then switch to headphone mode: 22 dB quieter.", "puszczasz wiertło, przełączasz na słuchawki: 22 dB ciszej."), short: t("hear it before you come", "posłuchaj, zanim przyjdziesz"), img: '/a/l/mt-t0-0.webp', frames: ["/a/l/mt-t0-0.webp", "/a/l/mt-t0-1.webp"], tags: [t("as it sounds", "Tak to brzmi"), t("headphone mode", "w słuchawkach")] },
+      { title: t("the drill goes quiet", "wiertło cichnie"), desc: t("play the drill, then switch to headphone mode: 22 dB quieter.", "włączasz dźwięk wiertła i przełączasz na słuchawki: 22 dB ciszej."), short: t("hear it before you come", "posłuchaj, zanim przyjdziesz"), img: '/a/l/mt-t0-0.webp', frames: ["/a/l/mt-t0-0.webp", "/a/l/mt-t0-1.webp"], tags: [t("as it sounds", "Tak to brzmi"), t("headphone mode", "w słuchawkach")] },
       { title: t("the next free slot", "najbliższy wolny termin"), desc: t("under the photo: tomorrow, 9:30. one click and you are in the calendar.", "pod zdjęciem: jutro, 9:30. jeden klik i jesteś w kalendarzu."), short: t("no phone call", "bez dzwonienia"), img: '/a/l/mt-t1-0.webp', frames: ["/a/l/mt-t1-0.webp"], tags: [t("tomorrow, 9:30", "jutro, 9:30")] },
       { title: t("book in 30 seconds", "umów się w 30 sekund"), desc: t("pick a day from the strip, then an hour. that is it.", "wybierasz dzień z paska, potem godzinę. i tyle."), short: t("day, hour, done", "dzień, godzina, gotowe"), img: '/a/l/mt-t2-0.webp', frames: ["/a/l/mt-t2-0.webp", "/a/l/mt-t2-1.webp"], tags: [t("pick a day", "wybierz dzień"), t("wed 18 · 3 free", "śr 18 · 3 wolne")] },
     ],
-    stealNote: t('the bits people screenshot.\nthen: "make it mine"', 'rzeczy, które ludzie screenują.\npotem: "chcę taki"'),
+    stealNote: t('the bits people screenshot.\nthen: "make it mine"', 'rzeczy, które ludzie screenują.\npotem: „chcę taki”'),
     stealNotePos: { x: 640, y: 360, r: -3 },
     vsNotes: [
       { x: 800, y: 612, r: -2, text: t("the next free slot\nsits under the photo", "najbliższy termin\nod razu pod zdjęciem"), to: [880, 714] },
@@ -378,9 +378,9 @@ export const projects: Project[] = [
     tricks: [
       { title: t("the discharge board", "tablica wypisów"), desc: t("who went home today: a card with a stamp and one line from the owner.", "kto dziś wrócił do domu: karta z pieczątką i jednym zdaniem od opiekuna."), short: t("home today: 7", "dziś do domu: 7"), img: '/a/l/kt-t0-0.webp', frames: ["/a/l/kt-t0-0.webp", "/a/l/kt-t0-1.webp"], tags: [t("home today: 7", "dziś do domu: 7"), t("cards 5–8", "karty 5–8")] },
       { title: t("a card that fills itself", "karta, która wypełnia się sama"), desc: t("tick what your cat is scared of. the vet reads it before the visit.", "zaznaczasz, czego boi się kot. lekarz czyta to przed wizytą."), short: t("a character, not a number", "charakter, nie numer"), img: '/a/l/kt-t1-0.webp', frames: ["/a/l/kt-t1-0.webp", "/a/l/kt-t1-1.webp"], tags: [t("an empty card", "pusta karta"), t("Fasola, a dog", "Fasola, pies")] },
-      { title: t("should we drive now?", "jechać od razu?"), desc: t("pick what you see. the site says: now, today or just watch.", "wybierasz, co widzisz. strona mówi: teraz, dziś albo obserwuj."), short: t("triage in 3 seconds", "triage w 3 sekundy"), img: '/a/l/kt-t2-0.webp', frames: ["/a/l/kt-t2-0.webp", "/a/l/kt-t2-1.webp"], tags: [t("what do you see?", "co widzisz?"), t("drive now", "jedź od razu")] },
+      { title: t("should we drive now?", "jechać od razu?"), desc: t("pick what you see. the site says: now, today or just watch.", "wybierasz, co widzisz. strona mówi: teraz, dziś albo obserwuj."), short: t("triage in 3 seconds", "triaż w 3 sekundy"), img: '/a/l/kt-t2-0.webp', frames: ["/a/l/kt-t2-0.webp", "/a/l/kt-t2-1.webp"], tags: [t("what do you see?", "co widzisz?"), t("drive now", "jedź od razu")] },
     ],
-    stealNote: t('the bits people screenshot.\nthen: "make it mine"', 'rzeczy, które ludzie screenują.\npotem: "chcę taki"'),
+    stealNote: t('the bits people screenshot.\nthen: "make it mine"', 'rzeczy, które ludzie screenują.\npotem: „chcę taki”'),
     stealNotePos: { x: 640, y: 360, r: -3 },
     vsNotes: [
       { x: 790, y: 140, r: -3, text: t("every patient\ngets a card", "każdy pacjent\ndostaje kartę"), to: [900, 262] },
@@ -441,9 +441,9 @@ export const projects: Project[] = [
     tricks: [
       { title: t("legalese, translated", "z prawniczego na ludzki"), desc: t("flip the switch: the clause in the court's words, then in yours.", "przełączasz: zdanie z pisma, potem to samo po ludzku."), short: t("every clause, twice", "każde zdanie dwa razy"), img: '/a/l/lk-t0-0.webp', frames: ["/a/l/lk-t0-0.webp", "/a/l/lk-t0-1.webp"], tags: [t("as written", "jak w piśmie"), t("in plain words", "po ludzku")] },
       { title: t("how long have I got?", "ile mam czasu?"), desc: t("pick the letter and the day it came. it counts the deadline like a court.", "wybierasz pismo i datę odbioru. termin liczy się jak w sądzie."), short: t("weekends included", "z weekendami"), img: '/a/l/lk-t1-0.webp', frames: ["/a/l/lk-t1-0.webp", "/a/l/lk-t1-1.webp"], tags: [t("what did you get?", "co dostałeś?"), t("deadline counted", "termin liczony")] },
-      { title: t("a price before you ask", "cena, zanim zapytasz"), desc: t("two questions, one honest range: fee, court fee, time.", "dwa pytania, uczciwe widełki: honorarium, opłata, czas."), short: t("two taps, one range", "dwa kliki, widełki"), img: '/a/l/lk-t2-0.webp', frames: ["/a/l/lk-t2-0.webp", "/a/l/lk-t2-1.webp"], tags: [t("what will it cost?", "ile to kosztuje?"), t("a range", "widełki")] },
+      { title: t("a price before you ask", "cena, zanim zapytasz"), desc: t("two questions, one honest range: fee, court fee, time.", "dwa pytania, uczciwe widełki: honorarium, opłata, czas."), short: t("two taps, one range", "dwa kliknięcia, widełki"), img: '/a/l/lk-t2-0.webp', frames: ["/a/l/lk-t2-0.webp", "/a/l/lk-t2-1.webp"], tags: [t("what will it cost?", "ile to kosztuje?"), t("a range", "widełki")] },
     ],
-    stealNote: t('the bits people screenshot.\nthen: "make it mine"', 'rzeczy, które ludzie screenują.\npotem: "chcę taki"'),
+    stealNote: t('the bits people screenshot.\nthen: "make it mine"', 'rzeczy, które ludzie screenują.\npotem: „chcę taki”'),
     stealNotePos: { x: 640, y: 360, r: -3 },
     vsNotes: [
       { x: 800, y: 664, r: -2, text: t("the clause flips\ninto plain words", "zdanie z pisma\nzmienia się w ludzkie"), to: [790, 588] },
@@ -503,10 +503,10 @@ export const projects: Project[] = [
     swatchAt: [108, 130],
     tricks: [
       { title: t("tune the radio", "nastrój radio"), desc: t("turn the dial: every station is a loft, with the record on its turntable.", "kręcisz gałką: każda stacja to loft i płyta z jego gramofonu."), short: t("a loft on every station", "loft na każdej stacji"), img: '/a/l/zk-t0-0.webp', frames: ["/a/l/zk-t0-0.webp", "/a/l/zk-t0-1.webp", "/a/l/zk-t0-2.webp"], tags: [t("93.3 · static", "93,3 · szum"), t("loft 04"), t("loft 05")] },
-      { title: t("open a drawer", "otwórz szufladę"), desc: t("the hero is a cabinet. six drawers, six lofts. hover and the front slides to the photo.", "hero to regał. sześć szuflad, sześć loftów. najedź, a front zjedzie do zdjęcia."), short: t("the cabinet is the building", "regał to budynek"), img: '/a/l/zk-t1-0.webp', frames: ["/a/l/zk-t1-0.webp", "/a/l/zk-t1-1.webp", "/a/l/zk-t1-2.webp"], tags: [t("the cabinet", "szafka"), t("02 · the tub", "02 · wanna"), t("04 · the terrace", "04 · taras")] },
+      { title: t("open a drawer", "otwórz szufladę"), desc: t("the hero is a cabinet. six drawers, six lofts. hover and the front slides to the photo.", "pierwszy ekran to regał. sześć szuflad, sześć loftów. najedź, a front zjedzie i pokaże zdjęcie."), short: t("the cabinet is the building", "regał to budynek"), img: '/a/l/zk-t1-0.webp', frames: ["/a/l/zk-t1-0.webp", "/a/l/zk-t1-1.webp", "/a/l/zk-t1-2.webp"], tags: [t("the cabinet", "szafka"), t("02 · the tub", "02 · wanna"), t("04 · the terrace", "04 · taras")] },
       { title: t("the real floor plan", "prawdziwy rzut"), desc: t("walls, doors, the tub by the window. you know the room before you book.", "ściany, drzwi, wanna przy oknie. znasz pokój, zanim zarezerwujesz."), short: t("scale 1:100", "skala 1:100"), img: '/a/l/zk-t2-0.webp', frames: ["/a/l/zk-t2-0.webp"], tags: [t("loft 01 · 1:100")] },
     ],
-    stealNote: t('the bits people screenshot.\nthen: "make it mine"', 'rzeczy, które ludzie screenują.\npotem: "chcę taki"'),
+    stealNote: t('the bits people screenshot.\nthen: "make it mine"', 'rzeczy, które ludzie screenują.\npotem: „chcę taki”'),
     stealNotePos: { x: 640, y: 360, r: -3 },
     vsNotes: [
       { x: 830, y: 404, r: -2, text: t("the radio picks\nthe loft for you", "radio wybiera\nloft za ciebie"), to: [980, 300] },
@@ -568,7 +568,7 @@ export const projects: Project[] = [
       { title: t("print the cut-out", "wydrukuj wycinankę"), desc: t("a 1:50 paper model of your room. scissors, glue, kitchen table.", "papierowy model pokoju w skali 1:50. nożyczki, klej, stół w kuchni."), short: t("scale 1:50 on A4", "skala 1:50 na A4"), img: '/a/l/md-t1-0.webp', frames: ["/a/l/md-t1-0.webp"], tags: [t("A4 cut-out", "wycinanka A4")] },
       { title: t("click the furniture", "kliknij mebel"), desc: t("every piece in a drawing opens its catalogue card: size, price, source.", "każdy mebel na rysunku otwiera kartę katalogową: wymiar, cena, źródło."), short: t("card no. K-366", "karta nr K-366"), img: '/a/l/md-t2-0.webp', frames: ["/a/l/md-t2-0.webp"], tags: [t("fig. 1 · living room", "rys. 1 · salon")] },
     ],
-    stealNote: t('the bits people screenshot.\nthen: "make it mine"', 'rzeczy, które ludzie screenują.\npotem: "chcę taki"'),
+    stealNote: t('the bits people screenshot.\nthen: "make it mine"', 'rzeczy, które ludzie screenują.\npotem: „chcę taki”'),
     stealNotePos: { x: 640, y: 360, r: -3 },
     vsNotes: [
       { x: 1150, y: 560, r: 2, text: t("the drawing builds\nas you tick", "rysunek rośnie\nz każdym kliknięciem"), to: [1080, 480] },
@@ -608,7 +608,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'radiowa58',
-    outcome: t("The week's music is on the home page and a table is booked without a phone call.", 'Muzyka na cały tydzień jest na stronie głównej, a stolik rezerwuje się bez dzwonienia.'),
+    outcome: t("The week's music is on the home page and a table is booked without a phone call.", 'Na stronie głównej widać, co gra przez cały tydzień, a stolik rezerwujesz bez dzwonienia.'),
     cats: ['out'],
     n: 10,
     name: 'radiowa 58',
@@ -631,7 +631,7 @@ export const projects: Project[] = [
       { title: t("the menu is a tracklist", "karta to lista utworów"), desc: t("cocktails laid out as sides A to D. hover a track and its glass spins on the label.", "koktajle jako strony A–D. najeżdżasz na utwór, a szklanka kręci się na naklejce płyty."), short: t("sides a to d", "strony a–d"), img: '/a/l/br-t1-0.webp', frames: ["/a/l/br-t1-0.webp", "/a/l/br-t1-1.webp", "/a/l/br-t1-2.webp"], tags: [t("A1 · Valve", "A1 · Lampa"), t("A4 · 93.3", "A4 · 93,3"), t("A6 · Crystal Set", "A6 · Kryształek")] },
       { title: t("the needle walks in", "igła idzie do środka"), desc: t("scroll the page and the tonearm in the corner moves towards the label.", "przewijasz stronę, a ramię gramofonu w rogu przesuwa się w stronę naklejki."), short: t("side a · 3:12", "strona a · 3:12"), img: '/a/l/br-t2-0.webp', frames: ["/a/l/br-t2-0.webp", "/a/l/br-t2-1.webp", "/a/l/br-t2-2.webp"], tags: [t("side A · 3:07", "strona A · 3:07"), t("side B · 13:01", "strona B · 13:01"), t("side B · 21:00", "strona B · 21:00")] },
     ],
-    stealNote: t('the bits people screenshot.\nthen: "make it mine"', 'rzeczy, które ludzie screenują.\npotem: "chcę taki"'),
+    stealNote: t('the bits people screenshot.\nthen: "make it mine"', 'rzeczy, które ludzie screenują.\npotem: „chcę taki”'),
     stealNotePos: { x: 640, y: 360, r: -3 },
     vsNotes: [
       { x: 760, y: 110, r: -3, text: t("the week sits\nin a crate", "tydzień leży\nw skrzynce"), to: [950, 192] },
@@ -691,9 +691,9 @@ export const projects: Project[] = [
     tricks: [
       { title: t("move the spotlight", "prowadź reflektor"), desc: t("a dark stage. the follow-spot goes where you point and lights whoever stands there.", "ciemna scena. reflektor idzie tam, gdzie wskażesz, i oświetla tego, kto tam stoi."), short: t("meet the company", "poznaj zespół"), img: '/a/l/pz-t0-0.webp', frames: ["/a/l/pz-t0-0.webp", "/a/l/pz-t0-1.webp", "/a/l/pz-t0-2.webp"], tags: [t("Zuzanna Kmita"), t("Michał Pyka"), t("Stefan Kania")] },
       { title: t("curtain up in…", "kurtyna w górę za…"), desc: t("a real clock and a countdown to the next show. we start to the minute.", "prawdziwy zegar i odliczanie do najbliższego spektaklu. zaczynamy co do minuty."), short: t("to the minute", "co do minuty"), img: '/a/l/pz-t1-0.webp', frames: ["/a/l/pz-t1-0.webp"], tags: [t("curtain in 2 d 23 h", "kurtyna za 2 d 23 h")] },
-      { title: t("pick your seat", "wybierz miejsce"), desc: t("the whole auditorium on one plan. nothing picked for you, concessions per seat.", "cała widownia na jednym planie. nic nie jest wybrane za ciebie, ulga przy każdym miejscu."), short: t("row d, seat 7", "rząd d, miejsce 7"), img: '/a/l/pz-t2-0.webp', frames: ["/a/l/pz-t2-0.webp", "/a/l/pz-t2-1.webp", "/a/l/pz-t2-2.webp"], tags: [t("pick an evening", "wybierz wieczór"), t("The Wedding, 19.11", "Wesele, 19.11"), t("3 seats", "3 miejsca")] },
+      { title: t("pick your seat", "wybierz miejsce"), desc: t("the whole auditorium on one plan. nothing picked for you, concessions per seat.", "cała widownia na jednym planie. nic nie jest wybrane za ciebie, a przy każdym miejscu widać ulgi."), short: t("row d, seat 7", "rząd d, miejsce 7"), img: '/a/l/pz-t2-0.webp', frames: ["/a/l/pz-t2-0.webp", "/a/l/pz-t2-1.webp", "/a/l/pz-t2-2.webp"], tags: [t("pick an evening", "wybierz wieczór"), t("The Wedding, 19.11", "Wesele, 19.11"), t("3 seats", "3 miejsca")] },
     ],
-    stealNote: t('the bits people screenshot.\nthen: "make it mine"', 'rzeczy, które ludzie screenują.\npotem: "chcę taki"'),
+    stealNote: t('the bits people screenshot.\nthen: "make it mine"', 'rzeczy, które ludzie screenują.\npotem: „chcę taki”'),
     stealNotePos: { x: 640, y: 360, r: -3 },
     vsNotes: [
       { x: 1150, y: 560, r: 2, text: t("the spotlight\nfollows you", "reflektor\nidzie za tobą"), to: [1110, 430] },
