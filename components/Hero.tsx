@@ -9,6 +9,7 @@ import { Confetti, Cursor, Grid12, LangSwitch, Rulers } from './bits';
 type P = { x: number; y: number };
 const BROKEN: P = { x: 2, y: -26 };
 const ROT = -9;
+const MBROKEN: P = { x: 10, y: 20 };
 
 function useDrag(start: P, snap: number, onSnap: () => void, scaleVar: '--u' | '--m') {
   const [pos, setPos] = useState<P>(start);
@@ -54,7 +55,7 @@ export default function Hero({ lang }: { lang: Lang }) {
   const [boom, setBoom] = useState(0);
   const onC = useCallback(() => { setPhase(1); setBoom((b) => b + 1); }, []);
   const c = useDrag(BROKEN, 12, onC, '--u');
-  const cm = useDrag({ x: -8, y: 18 }, 10, onC, '--m');
+  const cm = useDrag(MBROKEN, 10, onC, '--m');
 
   useEffect(() => { if (phase >= 1) { if (!c.done) c.finish(); if (!cm.done) cm.finish(); } }, [phase]); // eslint-disable-line
 
@@ -128,36 +129,42 @@ export default function Hero({ lang }: { lang: Lang }) {
       </div>
 
       {/* ---------- phone ---------- */}
-      <div className="mstage hero-m mob-only">
-        <div className="abs mruler" aria-hidden />
-        <div className="abs mgrid" aria-hidden>{[16, 112, 208, 304].map((x) => <i key={x} style={{ left: m(x) }} />)}</div>
-        <LangSwitch lang={lang} className="abs mlang" />
-        <p className="abs mtop" style={{ left: m(20), top: m(36) }}>karina · peerscollective</p>
-        <MobMenu lang={lang} />
-        <div className="abs mword" style={{ left: m(24), top: m(280) }} aria-hidden>peer<span className="kern-s">s</span></div>
-        <div
-          className={'abs mword cdrag' + (cm.done ? ' ok' : '')}
-          style={{ left: m(20), top: m(372), transform: `translate(${m(cm.pos.x)}, ${m(cm.pos.y)}) rotate(${cm.done ? 0 : rotOf(cm.pos, { x: -8, y: 18 }) * 1.6}deg)` }}
-          role="button" tabIndex={0} aria-label={lang === 'en' ? 'the c is crooked. drag it, or press enter' : 'c jest krzywe. przeciągnij je albo naciśnij enter'}
-          {...cm.bind}
-        >
-          c
-          {!cm.done && <span className="sel" aria-hidden>{[[0, 0], [50, 0], [100, 0], [0, 50], [100, 50], [0, 100], [50, 100], [100, 100]].map(([x, y]) => <i key={x + '-' + y} style={{ left: x + '%', top: y + '%' }} />)}</span>}
+      <div className="hero-m mob-only">
+        <div className="mruler" aria-hidden />
+        <div className="mgrid" aria-hidden>{[16, 112, 208, 304].map((x) => <i key={x} style={{ left: m(x) }} />)}</div>
+        <header className="mh-top">
+          <p className="mtop">karina · peerscollective</p>
+          <LangSwitch lang={lang} className="mlang" />
+          <MobMenu lang={lang} />
+        </header>
+        <div className="mh-mid">
+          <div className="mh-toast">{fixed && <div key={'m' + boom} className="toast mtoast" role="status">{tr(lang, 'perfect')}</div>}</div>
+          <div className="mh-words">
+            <span className="mword" aria-hidden>peer<span className="kern-s">s</span></span>
+            <span className="mword mline2">
+              <span
+                className={'cdrag' + (cm.done ? ' ok' : '') + (cm.dragging ? ' drag' : '')}
+                style={{ transform: `translate(${m(cm.pos.x)}, ${m(cm.pos.y)}) rotate(${cm.done ? 0 : rotOf(cm.pos, MBROKEN) * 1.6}deg)` }}
+                role="button" tabIndex={0} aria-label={lang === 'en' ? 'the c is crooked. drag it, or press enter' : 'c jest krzywe. przeciągnij je albo naciśnij enter'}
+                {...cm.bind}
+              >
+                c
+                {!cm.done && <span className="sel" aria-hidden>{[[0, 0], [50, 0], [100, 0], [0, 50], [100, 50], [0, 100], [50, 100], [100, 100]].map(([x, y]) => <i key={x + '-' + y} style={{ left: x + '%', top: y + '%' }} />)}</span>}
+              </span>
+              <span aria-hidden>ollective</span>
+            </span>
+          </div>
+          {!fixed ? (
+            <div className="hand mh-bug">{tr(lang, 'bugging')}</div>
+          ) : (
+            <div className="mh-after">
+              <p className="msub">{tr(lang, 'tagline')}.</p>
+              <p className="mmade">{tr(lang, 'made_by')}</p>
+            </div>
+          )}
+          {fixed && <Confetti on f={m} scaleX={0.27} key={'mc' + boom} />}
         </div>
-        <div className="abs mword" style={{ left: m(56), top: m(372) }} aria-hidden>ollective</div>
-        {!fixed ? (
-          <>
-            <div className="hand abs" style={{ left: m(150), top: m(520), fontSize: m(26), transform: 'rotate(-4deg)' }}>{tr(lang, 'bugging')}</div>
-            <p className="abs mdim" style={{ left: m(20), top: m(780) }}>{tr(lang, 'drag_m')}</p>
-          </>
-        ) : (
-          <>
-            <div key={'m' + boom} className="abs toast mtoast" style={{ left: '50%', top: m(210), transform: 'translateX(-50%)' }} role="status">{tr(lang, 'perfect')}</div>
-            <Confetti on f={m} scaleX={0.27} key={'mc' + boom} />
-            <p className="abs msub" style={{ left: 0, width: '100%', top: m(560) }}>{tr(lang, 'tagline')}.</p>
-            <p className="abs mmade" style={{ left: m(30), width: m(330), top: m(620) }}>{tr(lang, 'made_by')}</p>
-          </>
-        )}
+        <p className="mdim mh-hint">{fixed ? '' : tr(lang, 'drag_m')}</p>
       </div>
     </section>
   );
@@ -181,7 +188,7 @@ export function MobMenu({ lang, color }: { lang: Lang; color?: string }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button className="abs mmenu" style={{ right: m(20), top: m(32), color }} onClick={() => setOpen(true)} aria-expanded={open}>menu</button>
+      <button className="mmenu" style={{ color }} onClick={() => setOpen(true)} aria-expanded={open}>menu</button>
       {open && (
         <div className="msheet" role="dialog" aria-label="menu">
           <button className="mclose" onClick={() => setOpen(false)}>{tr(lang, 'close')} ×</button>

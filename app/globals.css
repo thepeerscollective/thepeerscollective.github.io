@@ -67,7 +67,7 @@ a { color: inherit; text-decoration: none; }
 .mruler { left: 0; top: 0; width: 100%; height: calc(var(--m) * 14); background: var(--ruler) repeating-linear-gradient(90deg, transparent 0 calc(var(--m) * 16 - 1px), rgba(158,138,134,.6) calc(var(--m) * 16 - 1px) calc(var(--m) * 16)) 0 100% / 100% 40% no-repeat; z-index: 5; }
 .mgrid { inset: 0; pointer-events: none; }
 .mgrid i { position: absolute; top: 0; bottom: 0; width: calc(var(--m) * 70); background: rgba(255,79,161,.06); border-left: 1px solid rgba(255,79,161,.15); border-right: 1px solid rgba(255,79,161,.15); }
-.mlang { right: calc(var(--m) * 100); top: calc(var(--m) * 36); font: 500 calc(var(--m) * 10) / 1 var(--mono); z-index: 6; }
+.mlang { margin-left: auto; font: 500 11px / 1 var(--mono); z-index: 6; }
 .mtop { font: 400 calc(var(--m) * 10) / 1 var(--mono); color: var(--dim); margin: 0; }
 .mmenu { font: 600 13px/1 var(--mono); color: var(--night); background: var(--pink); padding: 10px 16px; border-radius: 99px; z-index: 6; box-shadow: 0 4px 16px rgba(255,79,160,.35); }
 .msheet { position: fixed; inset: 0; z-index: 100; background: var(--night); display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 32px; }
@@ -80,7 +80,23 @@ a { color: inherit; text-decoration: none; }
 .mmade { font: 400 calc(var(--m) * 11) / 1.6 var(--mono); color: var(--dim); text-align: center; margin: 0; }
 .mscroll { font: 500 calc(var(--m) * 11) / 1 var(--mono); text-align: center; }
 .mtoast { font-size: calc(var(--m) * 12) !important; }
-.hero-m { height: calc(var(--m) * 844); max-height: 100svh; min-height: 640px; }
+/* phone hero: one screen above the tab bar, laid out in flow so nothing gets cut on short phones */
+.hero-m { position: relative; overflow: hidden; height: calc(100svh - 54px - env(safe-area-inset-bottom)); min-height: 460px; display: flex !important; flex-direction: column; }
+@media (min-width: 761px) { .hero-m { display: none !important; } }
+.hero-m > .mruler, .hero-m > .mgrid { position: absolute; }
+.mh-top { position: relative; z-index: 6; display: flex; align-items: center; gap: 14px; padding: 26px 20px 0; }
+.mh-mid { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 0 4vh; }
+.mh-toast { height: 40px; display: flex; justify-content: center; align-items: flex-end; margin-bottom: 10px; }
+.mh-toast .toast { position: static; }
+.mh-words { padding-left: calc(var(--m) * 24); display: flex; flex-direction: column; }
+.mh-words .mword { display: block; }
+.mline2 { margin-left: calc(var(--m) * -4); }
+.mline2 .cdrag { display: inline-block; position: relative; }
+.mh-bug { align-self: flex-end; min-height: calc(var(--m) * 108); margin: calc(var(--m) * 28) calc(var(--m) * 40) 0 0; font-size: calc(var(--m) * 26); transform: rotate(-4deg); }
+.mh-after { margin-top: calc(var(--m) * 26); padding: 0 24px; min-height: calc(var(--m) * 110); }
+.mh-after .mmade { margin-top: 12px; }
+.mh-hint { position: relative; z-index: 2; padding: 0 20px 18px; min-height: 29px; }
+.hero-m .confetti { position: absolute; inset: 0; pointer-events: none; }
 
 /* ---------- hero ---------- */
 .hero-d { background: var(--night); }
@@ -101,6 +117,7 @@ a { color: inherit; text-decoration: none; }
 .sel i { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; background: #fff; border: 1px solid var(--pink); }
 .ctag, .dtag { position: absolute; left: -1px; top: -26px; white-space: nowrap; font: 500 calc(var(--u) * 10) / 1 var(--mono); font-style: normal; color: var(--night); background: var(--pink); padding: calc(var(--u) * 4) calc(var(--u) * 5); border-radius: 3px; letter-spacing: 0; }
 .mstage .sel { top: 8%; }
+.hero-m .sel { top: 16%; bottom: 6%; }
 .bug { z-index: 6; }
 .toast { background: var(--pink); color: var(--night); font: 600 calc(var(--u) * 13) / 1 var(--mono); padding: calc(var(--u) * 10) calc(var(--u) * 14); border-radius: 99px; z-index: 20; white-space: nowrap; animation: pop .5s cubic-bezier(.3,1.6,.5,1); }
 @keyframes pop { from { transform: translateX(-50%) scale(.4); opacity: 0; } }
@@ -224,7 +241,7 @@ a { color: inherit; text-decoration: none; }
 .st-cta { display: grid; place-items: center; height: calc(var(--u) * 40); border-radius: 99px; font: 500 calc(var(--u) * 12) / 1 var(--mono); flex: none; }
 .st-cta:hover { filter: brightness(1.1); }
 
-.pv-m { padding: 0 0 90px; }
+.pv-m { padding: 0 0 24px; }
 .pvm-top { display: flex; justify-content: space-between; padding: 14px 16px; font: 500 11px/1 var(--mono); }
 .pvm-img { position: relative; margin: 0 12px; border-radius: 8px; overflow: hidden; }
 .pvm-img > img { width: 100%; }
@@ -244,7 +261,8 @@ a { color: inherit; text-decoration: none; }
 .pvm-bar .pv-tog i { width: 40px; height: 22px; } .pvm-bar .pv-tog b { width: 18px; height: 18px; left: 2px; top: 2px; } .pvm-bar .pv-tog.on b { left: 20px; }
 .pvm-bar .pv-vs { left: 0; right: auto; top: 182px; height: 40px; font-size: 11px; padding: 0 16px; }
 .pvm-bar .pv-visit { right: 0; top: 182px; width: 46%; height: 40px; font-size: 13px; }
-.pvm-sheetbtn { position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 50; height: 52px; border: 1px solid; border-radius: 14px; font: 500 13px/1 var(--mono); }
+/* sticks to the bottom only while the project screen is in view, small pill so it doesn't cover the site */
+.pvm-sheetbtn { position: sticky; bottom: 12px; z-index: 50; display: block; width: max-content; margin: 0 12px 0 auto; height: 40px; padding: 0 18px; border: 1px solid; border-radius: 99px; font: 500 12px/1 var(--mono); box-shadow: 0 4px 16px rgba(0,0,0,.18); }
 .pvm-sheet { position: fixed; inset: 0; z-index: 120; background: rgba(23,5,7,.5); display: flex; align-items: flex-end; animation: fade .2s; }
 .pvm-sheet > div { width: 100%; animation: sheetup .35s cubic-bezier(.2,.9,.3,1); }
 @keyframes sheetup { from { transform: translateY(100%); } }
@@ -289,7 +307,7 @@ a { color: inherit; text-decoration: none; }
 .cs-ln2 { margin: 0; font: 400 calc(var(--u) * 11) / 1.5 var(--mono); }
 .cs-next { display: block; padding: 18px calc(var(--u) * 80); font: 500 12px/1.2 var(--mono); }
 .cs-next:hover { text-decoration: underline; }
-.cs-m { padding: 40px 16px 30px; }
+.cs-m { padding: 24px 16px 30px; }
 .cs-m .cs-n { font-size: 11px; }
 .cs-mtitle { font-size: 64px; margin: 6px 0 4px; line-height: 1.2; }
 .cs-mscope { font: 400 11px/1.6 var(--mono); margin: 0; }

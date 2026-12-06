@@ -129,9 +129,8 @@ export default function CaseStudy({ p, lang }: { p: Project; lang: Lang }) {
 
       {/* ---------- phone ---------- */}
       <div className="cs-m mob-only">
-        <span className="cs-n" style={{ color: dim }}>{nn}</span>
-        <h2 className="serif cs-mtitle">{p.name}</h2>
-        <p className="pre cs-mscope">{p.scope[lang]}</p>
+        <h2 className="sr">{p.name}</h2>
+        <p className="pre cs-mscope" style={{ color: dim }}>{p.scope[lang]}</p>
         <p className="cs-out">{p.outcome[lang]}</p>
         <p className="hand" style={{ fontSize: 28, transform: 'rotate(-3deg)', margin: '18px 0 30px' }}>{tr(lang, 'whole_thing')}</p>
         <span className="cs-sec">{tr(lang, 'the_brand')}</span>
