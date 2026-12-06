@@ -14,26 +14,20 @@ const MBROKEN: P = { x: 10, y: 20 };
 const CUR_NORMAL: [string, string][] = [
   ['café owner (already ordered)', 'właścicielka kawiarni (już zamówiła)'],
   ['a regular, third visit', 'stała klientka, trzecia wizyta'],
-  ['the florist next door', 'pani z kwiaciarni obok'],
   ['the head chef (checking the menu)', 'szef kuchni (sprawdza menu)'],
-  ['someone googling "pizza near me" at 11:40 pm', 'ktoś szuka „pizza kraków” o 23:40'],
-  ['the new owner of the place', 'nowy właściciel lokalu'],
-  ['a tourist from berlin', 'turystka z berlina'],
   ['a dentist (between patients)', 'dentystka (między pacjentami)'],
-  ['a hairdresser from mokotów', 'fryzjerka z mokotowa'],
-  ['a hotel manager', 'menadżerka hotelu'],
+  ['someone in the coffee queue', 'ktoś z kolejki po kawę'],
+  ['someone opening their own place', 'ktoś, kto właśnie otwiera swoje miejsce'],
+  ['a photographer (judging the light)', 'fotograf (ocenia światło)'],
 ];
 const CUR_FUNNY: [string, string][] = [
   ['your mom', 'twoja mama'],
   ['your ex (just checking)', 'twój ex (tylko sprawdza)'],
   ['your competitor (taking a screenshot)', 'konkurencja (robi screena)'],
-  ['your accountant (looking at the prices)', 'księgowa (patrzy na ceny)'],
-  ["the owner's dog", 'pies właścicielki'],
   ['your mother-in-law (has notes)', 'teściowa (ma uwagi)'],
-  ["the intern who'd do it in canva", 'stażysta, który zrobiłby to w canvie'],
   ['a cat (sitting on the keyboard)', 'kot (siedzi na klawiaturze)'],
-  ['someone from the local facebook group', 'ktoś z grupy „polecam / nie polecam”'],
-  ['your uncle who is "good with computers"', 'wujek, który „zna się na komputerach”'],
+  ['you, a year from now (thanking yourself)', 'ty, za rok (dziękujesz sobie)'],
+  ['a designer from 2009 (misses flash)', 'grafik z 2009 (tęskni za flashem)'],
 ];
 
 function useDrag(start: P, snap: number, onSnap: () => void, scaleVar: '--u' | '--m') {
@@ -108,10 +102,10 @@ export default function Hero({ lang }: { lang: Lang }) {
         <div className="abs coord" style={{ left: u(420), top: vy(196) }} aria-hidden>x 412  y 188</div>
         <TopNav lang={lang} />
 
-        <div className="abs word" style={{ left: u(150), top: vy(300) }} aria-hidden>peer<span className="kern-s">s</span></div>
+        <div className="abs word" style={{ left: u(152), top: vy(300) }} aria-hidden>peer<span className="kern-s">s</span></div>
         <div
           className={'abs word cdrag' + (c.done ? ' ok' : '') + (c.dragging ? ' drag' : '')}
-          style={{ left: u(590), top: vy(300), transform: `translate(${u(c.pos.x)}, ${u(c.pos.y)}) rotate(${c.done ? 0 : rotOf(c.pos, BROKEN)}deg)` }}
+          style={{ left: u(549), top: vy(300), transform: `translate(${u(c.pos.x)}, ${u(c.pos.y)}) rotate(${c.done ? 0 : rotOf(c.pos, BROKEN)}deg)` }}
           role="button" tabIndex={0}
           aria-label={lang === 'en' ? 'the c is crooked. drag it into place, or press enter to fix it' : 'c jest krzywe. przeciągnij je na miejsce albo naciśnij enter'}
           {...c.bind}
@@ -124,7 +118,7 @@ export default function Hero({ lang }: { lang: Lang }) {
             </span>
           )}
         </div>
-        <div className="abs word" style={{ left: u(fixed ? 678 : 682), top: vy(300), transition: 'left .4s' }} aria-hidden>ollective</div>
+        <div className="abs word" style={{ left: u(fixed ? 629 : 634), top: vy(300), transition: 'left .4s' }} aria-hidden>ollective</div>
 
         {!fixed && (
           <>

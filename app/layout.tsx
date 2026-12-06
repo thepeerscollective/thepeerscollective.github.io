@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from 'next';
-import '@fontsource/bodoni-moda/400-italic.css';
-import '@fontsource/bodoni-moda/500-italic.css';
-import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/ibm-plex-mono/500.css';
-import '@fontsource/ibm-plex-mono/600.css';
-import '@fontsource/caveat/700.css';
+// fonty peers: nagłówki darumadrop one, tekst shantell sans, etykiety martian mono, notatki sedgwick ave display
+import '@fontsource/darumadrop-one/400.css';
+import '@fontsource/shantell-sans/400.css';
+import '@fontsource/shantell-sans/500.css';
+import '@fontsource/shantell-sans/600.css';
+import '@fontsource/sedgwick-ave-display/400.css';
 import './globals.css';
 import Count from '@/components/Count';
 

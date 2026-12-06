@@ -65,9 +65,9 @@ export default function About({ lang }: { lang: Lang }) {
             {PINS.map((p, i) => <span key={i} className="abs chip num ab-pin" style={{ left: u(660), top: u(p.ty), animationDelay: `${i * 0.08}s` }}>{lang === 'en' ? p.en : p.pl}</span>)}
           </>
         )}
-        <h1 className="abs serif ab-h" style={{ left: u(900), top: u(80), width: u(500), fontSize: u(lang === 'en' ? 48 : 42) }}>{tr(lang, 'hi')}</h1>
-        <p className="abs ab-bio pre" style={{ left: u(904), top: u(200), width: u(460) }}>{BIO[lang]}</p>
-        <div className="abs" style={{ left: u(900), top: u(464), width: u(460) }}>{Fig}</div>
+        <h1 className="abs serif ab-h" style={{ left: u(944), top: u(80), width: u(470), fontSize: u(lang === 'en' ? 48 : 42) }}>{tr(lang, 'hi')}</h1>
+        <p className="abs ab-bio pre" style={{ left: u(946), top: u(200), width: u(440) }}>{BIO[lang]}</p>
+        <div className="abs" style={{ left: u(944), top: u(464), width: u(440) }}>{Fig}</div>
       </div>
 
       <div className="ab-m mob-only">
