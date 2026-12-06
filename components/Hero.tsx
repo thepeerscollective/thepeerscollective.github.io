@@ -34,6 +34,8 @@ const CUR_TALK: string[][] = [
   ['barista before opening', 'barista przed otwarciem', "machine's warming up", 'ekspres się grzeje', "machine's ready, so is the c", 'ekspres gotowy, c też'],
   ['owner with a 2016 wix site', 'właścicielka ze stroną na wixie z 2016', "that's my site, but good", 'to moja strona, tylko że dobra', 'deleting wix', 'usuwam wixa'],
   ['the client who\'ll "get back after the weekend"', 'klientka, która „wróci po weekendzie”', "i'll get back to you after the weekend", 'odezwę się po weekendzie', 'ok, today actually', 'dobra, jednak dziś'],
+  ["the friend who'll do it for a beer", 'ziomek, który zrobi stronę za piwo', "i'll do it for a beer", 'zrobię ci to za piwo', "ok, i'll buy her the beer", 'dobra, to ja jej postawię piwo'],
+  ['under construction since 2019', 'strona „w budowie” od 2019', 'mine still says "under construction"', 'u mnie dalej „strona w budowie”', "construction's over", 'budowa skończona'],
 ];
 const CUR_FUNNY: [string, string][] = [
   ['your mom', 'twoja mama'],
@@ -145,10 +147,10 @@ export default function Hero({ lang }: { lang: Lang }) {
               <path d="M6 6 L 8 22 M6 6 L 21 9" fill="none" stroke="#ff3b30" strokeWidth="2.5" strokeLinecap="round" />
             </svg>
             <Cursor fy={vy} x={505} y={600} color="#ff4fa0" label="karina" />
-            <Cursor fy={vy} x={1080} y={600} color="#ffd84f" label={CUR_NORMAL[pair % CUR_NORMAL.length][lang === 'en' ? 0 : 1]} style={{ animation: 'drift 7s ease-in-out infinite alternate' }} />
-            <Cursor fy={vy} x={1040} y={250} color="#fff4e2" label={CUR_FUNNY[(pair * 3 + 1) % CUR_FUNNY.length][lang === 'en' ? 0 : 1]} style={{ animation: 'drift 9s ease-in-out -3s infinite alternate' }} />
           </>
         )}
+        <Cursor fy={vy} x={fixed ? 640 : 1080} y={fixed ? 740 : 600} color="#ffd84f" label={CUR_NORMAL[pair % CUR_NORMAL.length][lang === 'en' ? 0 : 1]} style={{ animation: 'drift 7s ease-in-out infinite alternate', transition: 'left 1.2s, top 1.2s' }} />
+        <Cursor fy={vy} x={fixed ? 1000 : 1040} y={fixed ? 190 : 250} color="#fff4e2" label={CUR_FUNNY[(pair * 3 + 1) % CUR_FUNNY.length][lang === 'en' ? 0 : 1]} style={{ animation: 'drift 9s ease-in-out -3s infinite alternate', transition: 'left 1.2s, top 1.2s' }} />
         <Cursor fy={vy} x={fixed ? 311 : 240} y={fixed ? 717 : 640} color="#7cc4ff" label={CUR_TALK[(pair * 7 + 2) % CUR_TALK.length][lang === 'en' ? 0 : 1]} bubble={CUR_TALK[(pair * 7 + 2) % CUR_TALK.length][(fixed ? 4 : 2) + (lang === 'en' ? 0 : 1)]} style={{ transition: 'left 1.2s, top 1.2s' }} />
 
         <div className="abs bug" style={{ left: u(fixed ? 1000 : 733), top: vy(fixed ? 640 : 635), fontSize: u(fixed ? 32 : 40), transition: 'left .6s, top .6s, font-size .6s' }}><Strike lang={lang} on={fixed} /></div>
