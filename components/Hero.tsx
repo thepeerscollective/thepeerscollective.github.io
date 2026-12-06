@@ -32,6 +32,8 @@ const CUR_TALK: string[][] = [
   ['your future client', 'twoja przyszła klientka', 'hmm', 'hmm', 'ok, writing an email', 'dobra, piszę maila'],
   ['font nerd', 'nerd od fontów', 'that kerning…', 'ten kerning…', 'thank you, honestly', 'dzięki, serio'],
   ['barista before opening', 'barista przed otwarciem', "machine's warming up", 'ekspres się grzeje', "machine's ready, so is the c", 'ekspres gotowy, c też'],
+  ['owner with a 2016 wix site', 'właścicielka ze stroną na wixie z 2016', "that's my site, but good", 'to moja strona, tylko że dobra', 'deleting wix', 'usuwam wixa'],
+  ['the client who\'ll "get back after the weekend"', 'klientka, która „wróci po weekendzie”', "i'll get back to you after the weekend", 'odezwę się po weekendzie', 'ok, today actually', 'dobra, jednak dziś'],
 ];
 const CUR_FUNNY: [string, string][] = [
   ['your mom', 'twoja mama'],
