@@ -25,7 +25,6 @@ const CUR_NORMAL: [string, string][] = [
 ];
 // niebieski kursor z dymkiem: [kto en, kto pl, przed en, przed pl, po en, po pl]
 const CUR_TALK: string[][] = [
-  ['you, yesterday', 'ty, wczoraj', "nope, can't leave it like this", 'nie no, tak nie może zostać', 'better already', 'i od razu lepiej'],
   ['kuba, just opened a bistro', 'kuba, właśnie otworzył bistro', 'i need one of these', 'potrzebuję takiej', 'saved in my notes', 'zapisane w notatkach'],
   ['the greengrocer lady', 'pani z warzywniaka', 'nice, but crooked', 'ładnie, ale krzywo', "now it's nice", 'no, teraz ładnie'],
   ['the print shop guy', 'pan z drukarni', 'crooked, fix it', 'krzywe, do poprawki', 'sending to print', 'idzie do druku'],
