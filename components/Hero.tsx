@@ -19,6 +19,9 @@ const CUR_NORMAL: [string, string][] = [
   ['someone in the coffee queue', 'ktoś z kolejki po kawę'],
   ['someone opening their own place', 'ktoś, kto właśnie otwiera swoje miejsce'],
   ['a photographer (judging the light)', 'fotograf (ocenia światło)'],
+  ['a wine bar owner (bookmarking it)', 'właściciel winiarni (zapisuje do ulubionych)'],
+  ['the receptionist from the clinic next door', 'recepcjonistka z gabinetu obok'],
+  ['a florist (5 am)', 'florystka (o 5 rano)'],
 ];
 const CUR_FUNNY: [string, string][] = [
   ['your mom', 'twoja mama'],
@@ -28,6 +31,9 @@ const CUR_FUNNY: [string, string][] = [
   ['a cat (sitting on the keyboard)', 'kot (siedzi na klawiaturze)'],
   ['you, a year from now (thanking yourself)', 'ty, za rok (dziękujesz sobie)'],
   ['a designer from 2009 (misses flash)', 'grafik z 2009 (tęskni za flashem)'],
+  ['someone with 47 tabs open', 'ktoś z 47 otwartymi kartami'],
+  ["a dog (can't read, likes it anyway)", 'pies (nie umie czytać, ale mu się podoba)'],
+  ['your psychic (knew it)', 'twoja wróżka (wiedziała)'],
 ];
 
 function useDrag(start: P, snap: number, onSnap: () => void, scaleVar: '--u' | '--m') {
