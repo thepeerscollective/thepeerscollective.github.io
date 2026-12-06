@@ -116,6 +116,7 @@ export const projects: Project[] = [
       { label: t('body: instrument sans', 'tekst: instrument sans'), sample: '', font: '', size: 0, img: '/a/hc-type-body.webp', imgW: 258 },
       { label: t('labels: dm mono', 'etykiety: dm mono'), sample: '', font: '', size: 0, img: '/a/hc-type-mono.webp', imgW: 235 },
     ],
+    mock: '/a/mock-hc-tee.webp',
     aa: { font: '', img: '/a/hc-type-aa.webp' },
     section2: t('packaging & merch', 'opakowania i merch'),
     s2: { big: '/a/box.webp', small: ['/a/tee.webp', '/a/tote.webp', '/a/stickers.webp'], bigNote: t('the box is the billboard.\nevery delivery = an ad', 'pudełko to billboard.\nkażda dostawa = reklama'), smallNote: t('people wear the bakery home', 'ludzie noszą piekarnię na sobie'), bigBg: '#ffd6e0' },

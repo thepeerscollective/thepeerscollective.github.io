@@ -1,0 +1,14 @@
+# przegląd projektu w portfolio (lista kontrolna)
+
+przy każdym projekcie, po kolei:
+
+1. pomysł: jeden mocny pomysł zapamiętany po 5 s? nie za blisko referencji? pasuje do branży i ludzi?
+2. strona live: hero mieści się (telefon + komputer), triki działają palcem, rzeczy do klikania (rezerwacja, menu, kontakt) czytelne, PL/EN pełne i naturalne, szybkość (ciężkie zdjęcia), błędy, puste miejsca, nachodzenie
+3. teksty: brzmią jak prawdziwa firma, konkrety zamiast ogólników, te same ceny / godziny / nazwy wszędzie
+4. case study: zdanie z efektem prawdziwe (to koncepty), screeny aktualne, „pobaw się” = najlepsze triki, logo / kolory / fonty zgodne ze stroną, „vs. zwykła strona” trafne a nie złośliwe
+5. spójność portfolio: projekty nie za podobne, różne branże / style / kolory, każdy pokazuje coś innego
+6. widoczność: tytuł i opis w google, obrazek og, opisy zdjęć
+7. działanie: nic się nie zacina, triki da się dokończyć (np. zjeść croissanta do końca), brak wpisanych z góry / zaznaczonych odpowiedzi (przykłady tylko jako szary placeholder), brak spoilerów (np. lista, w co zmieni się imię)
+8. anti ai slop: kropki-separatory, emoji jako ikony, numerowanie bez sensu, poświata, ogólne hasła, stock, fade-up wszędzie, karty w kartach
+
+kolejność: heavy cream → gnam → dakdak → grzywka → mięta → karta → lipińska kruk → zakład 58 → moduł → radiowa 58 → pod zegarem
