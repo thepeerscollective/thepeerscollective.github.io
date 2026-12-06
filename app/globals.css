@@ -121,8 +121,9 @@ a { color: inherit; text-decoration: none; }
 .toast { background: var(--pink); color: var(--night); font: 600 calc(var(--u) * 13) / 1 var(--mono); padding: calc(var(--u) * 10) calc(var(--u) * 14); border-radius: 99px; z-index: 20; white-space: nowrap; animation: pop .5s cubic-bezier(.3,1.6,.5,1); }
 @keyframes pop { from { transform: translateX(-50%) scale(.4); opacity: 0; } }
 .confetti { inset: 0; pointer-events: none; z-index: 15; }
-.confetti i { position: absolute; transform: rotate(var(--r)); animation: conf 1.1s cubic-bezier(.2,.7,.3,1) both; }
-@keyframes conf { from { transform: translate(0, -60px) rotate(0) scale(.2); opacity: 0; } 60% { opacity: 1; } }
+.confetti i { position: absolute; opacity: 0; animation: conf 2.6s cubic-bezier(.35,.1,.7,1) both; }
+/* falls through and disappears at the bottom, nothing stays on top of the text */
+@keyframes conf { 0% { transform: translate(0, -140px) rotate(0) scale(.4); opacity: 0; } 10% { opacity: 1; transform: translate(0, -110px) rotate(var(--r)) scale(1); } 75% { opacity: 1; } 100% { transform: translate(var(--dx), 80vh) rotate(calc(var(--r) * 5)); opacity: 0; } }
 .subline { margin: 0; text-align: center; font: italic 400 calc(var(--u) * 38) / 1.2 var(--serif); color: var(--cream); z-index: 5; animation: fadeup .6s .15s both; }
 .madeby { margin: 0; text-align: center; font: 400 calc(var(--u) * 13) / 1 var(--mono); color: var(--dim); z-index: 5; animation: fadeup .6s .3s both; }
 @keyframes fadeup { from { opacity: 0; transform: translateY(12px); } }

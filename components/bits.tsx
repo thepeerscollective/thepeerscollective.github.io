@@ -78,14 +78,14 @@ export function LangBoot({ lang }: { lang: Lang }) {
 
 const CONF = Array.from({ length: 46 }, (_, i) => {
   const r = (n: number) => ((Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1 + 1) % 1;
-  return { x: 180 + r(1) * 1120, y: 100 + r(2) * 590, s: [4, 6, 8][i % 3], c: ['#ff4fa0', '#fff4e2', '#7cc4ff', '#ff3b30'][i % 4], rot: r(3) * 90, d: r(4) * 0.35 };
+  return { x: 180 + r(1) * 1120, y: 100 + r(2) * 590, s: [4, 6, 8][i % 3], c: ['#ff4fa0', '#fff4e2', '#7cc4ff', '#ff3b30'][i % 4], rot: r(3) * 90, d: r(4) * 0.7, dx: (r(5) - 0.5) * 80 };
 });
 export function Confetti({ on, f = u, scaleX = 1 }: { on: boolean; f?: (n: number) => string; scaleX?: number }) {
   if (!on) return null;
   return (
     <div className="confetti abs" aria-hidden>
       {CONF.map((c, i) => (
-        <i key={i} style={{ left: f(c.x * scaleX), top: f(c.y), width: f(c.s), height: f(c.s), background: c.c, ['--r' as string]: `${c.rot}deg`, animationDelay: `${c.d}s` }} />
+        <i key={i} style={{ left: f(c.x * scaleX), top: f(c.y), width: f(c.s), height: f(c.s), background: c.c, ['--r' as string]: `${c.rot}deg`, ['--dx' as string]: `${c.dx}px`, animationDelay: `${c.d}s` }} />
       ))}
     </div>
   );
