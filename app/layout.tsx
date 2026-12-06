@@ -10,7 +10,7 @@ import './globals.css';
 export const metadata: Metadata = {
   metadataBase: new URL('https://thepeerscollective.com'),
   title: 'peerscollective | web design & creative direction',
-  description: 'websites, brands, instagram and photo shoots for places people talk about: trattorias and salons, clinics and law firms, lofts and theatres. by karina beers, kraków.',
+  description: 'websites, brands, instagram and photo shoots for businesses that don\'t want to look like everyone else. designed and coded by karina beers, kraków and remote.',
   icons: { icon: '/favicon.svg' },
   openGraph: { title: 'peerscollective', description: 'web design & creative direction. made by karina.', url: 'https://thepeerscollective.com', siteName: 'peerscollective', type: 'website', images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'peerscollective | web design & creative direction' }] },
   twitter: { card: 'summary_large_image', images: ['/og.jpg'] },
@@ -25,7 +25,7 @@ const LD = {
       url: 'https://thepeerscollective.com',
       email: 'hello@thepeerscollective.com',
       image: 'https://thepeerscollective.com/og.jpg',
-      description: 'websites, brands, instagram content and photo shoot art direction for small businesses with character: restaurants, cafés, salons, clinics, law firms, lofts, theatres, studios.',
+      description: 'websites, brands, instagram content and photo shoot art direction for businesses of any kind that do not want to look like everyone else: from food and beauty to clinics, law, hospitality, culture, retail, studios and services.',
       areaServed: [{ '@type': 'City', name: 'Kraków' }, { '@type': 'Country', name: 'Poland' }, 'Europe'],
       address: { '@type': 'PostalAddress', addressLocality: 'Kraków', addressCountry: 'PL' },
       knowsLanguage: ['pl', 'en'],
