@@ -10,7 +10,31 @@ type P = { x: number; y: number };
 const BROKEN: P = { x: 2, y: -26 };
 const ROT = -9;
 const MBROKEN: P = { x: 10, y: 20 };
-const CUR_PAIRS = [['cur_cafe', 'cur_mom'], ['cur_regular', 'cur_ex'], ['cur_cafe', 'cur_comp'], ['cur_regular', 'cur_mom'], ['cur_cafe', 'cur_ex']] as const;
+// kursory w hero: co odświeżenie jeden „normalny” i jeden „śmieszny”, za każdym razem inne
+const CUR_NORMAL: [string, string][] = [
+  ['café owner (already ordered)', 'właścicielka kawiarni (już zamówiła)'],
+  ['a regular, third visit', 'stała klientka, trzecia wizyta'],
+  ['the florist next door', 'pani z kwiaciarni obok'],
+  ['the head chef (checking the menu)', 'szef kuchni (sprawdza menu)'],
+  ['someone googling "pizza near me" at 11:40 pm', 'ktoś szuka „pizza kraków” o 23:40'],
+  ['the new owner of the place', 'nowy właściciel lokalu'],
+  ['a tourist from berlin', 'turystka z berlina'],
+  ['a dentist (between patients)', 'dentystka (między pacjentami)'],
+  ['a hairdresser from mokotów', 'fryzjerka z mokotowa'],
+  ['a hotel manager', 'menadżerka hotelu'],
+];
+const CUR_FUNNY: [string, string][] = [
+  ['your mom', 'twoja mama'],
+  ['your ex (just checking)', 'twój ex (tylko sprawdza)'],
+  ['your competitor (taking a screenshot)', 'konkurencja (robi screena)'],
+  ['your accountant (looking at the prices)', 'księgowa (patrzy na ceny)'],
+  ["the owner's dog", 'pies właścicielki'],
+  ['your mother-in-law (has notes)', 'teściowa (ma uwagi)'],
+  ["the intern who'd do it in canva", 'stażysta, który zrobiłby to w canvie'],
+  ['a cat (sitting on the keyboard)', 'kot (siedzi na klawiaturze)'],
+  ['someone from the local facebook group', 'ktoś z grupy „polecam / nie polecam”'],
+  ['your uncle who is "good with computers"', 'wujek, który „zna się na komputerach”'],
+];
 
 function useDrag(start: P, snap: number, onSnap: () => void, scaleVar: '--u' | '--m') {
   const [pos, setPos] = useState<P>(start);
@@ -62,9 +86,9 @@ export default function Hero({ lang }: { lang: Lang }) {
 
   const [pair, setPair] = useState(0);
   useEffect(() => {
-    // one normal + one funny cursor, a new pair on every refresh (5 pairs, then it loops)
-    let n = Math.floor(Math.random() * CUR_PAIRS.length);
-    try { const v = (parseInt(localStorage.getItem('pc-cur-pair') || '-1', 10) + 1) % CUR_PAIRS.length; localStorage.setItem('pc-cur-pair', String(v)); n = v; } catch {}
+    // one normal + one funny cursor, both change on every refresh
+    let n = Math.floor(Math.random() * 100);
+    try { n = (parseInt(localStorage.getItem('pc-cur-pair') || '-1', 10) + 1) % 100; localStorage.setItem('pc-cur-pair', String(n)); } catch {}
     setPair(n);
   }, []);
   const fixed = phase >= 1;
@@ -109,8 +133,8 @@ export default function Hero({ lang }: { lang: Lang }) {
               <path d="M6 6 L 8 22 M6 6 L 21 9" fill="none" stroke="#ff3b30" strokeWidth="2.5" strokeLinecap="round" />
             </svg>
             <Cursor fy={vy} x={505} y={600} color="#ff4fa0" label="karina" />
-            <Cursor fy={vy} x={1080} y={600} color="#ffd84f" label={tr(lang, CUR_PAIRS[pair][0])} style={{ animation: 'drift 7s ease-in-out infinite alternate' }} />
-            <Cursor fy={vy} x={1150} y={250} color="#fff4e2" label={tr(lang, CUR_PAIRS[pair][1])} style={{ animation: 'drift 9s ease-in-out -3s infinite alternate' }} />
+            <Cursor fy={vy} x={1080} y={600} color="#ffd84f" label={CUR_NORMAL[pair % CUR_NORMAL.length][lang === 'en' ? 0 : 1]} style={{ animation: 'drift 7s ease-in-out infinite alternate' }} />
+            <Cursor fy={vy} x={1040} y={250} color="#fff4e2" label={CUR_FUNNY[(pair * 3 + 1) % CUR_FUNNY.length][lang === 'en' ? 0 : 1]} style={{ animation: 'drift 9s ease-in-out -3s infinite alternate' }} />
           </>
         )}
         <Cursor fy={vy} x={fixed ? 311 : 240} y={fixed ? 717 : 640} color="#7cc4ff" label={tr(lang, 'warsaw')} bubble={fixed ? tr(lang, 'satisfying') : tr(lang, 'love')} style={{ transition: 'left 1.2s, top 1.2s' }} />

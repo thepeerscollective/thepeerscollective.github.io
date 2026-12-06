@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
-import { projects, type Lang } from '@/lib/projects';
+import { altOf, projects, type Lang } from '@/lib/projects';
 import { tr, href } from '@/lib/i18n';
 import { u } from '@/lib/u';
 import { Cursor, LangSwitch } from './bits';
@@ -70,7 +70,7 @@ export default function Work({ lang }: { lang: Lang }) {
                 onMouseEnter={() => setHov(i)} onMouseLeave={() => setHov(null)} onFocus={() => setHov(i)} onBlur={() => setHov(null)}
                 aria-label={`${q.name}, ${q.where[lang]}`}
               >
-                <img src={q.shot.replace('.webp', '-t.webp')} alt="" loading="lazy" />
+                <img src={q.shot.replace('.webp', '-t.webp')} alt={altOf(q, lang)} loading="lazy" />
               </Link>
             </div>
           );
@@ -111,7 +111,7 @@ function WorkMobile({ lang }: { lang: Lang }) {
       <div className="wm-grid">
         {list.map((q) => (
           <Link key={q.slug} href={href(lang, `/work/${q.slug}/`)} className="wm-card" style={{ background: q.c.bg, color: q.c.ink }}>
-            <img src={q.shot.replace('.webp', '-t.webp')} alt="" loading="lazy" />
+            <img src={q.shot.replace('.webp', '-t.webp')} alt={altOf(q, lang)} loading="lazy" />
             <b>{q.name}</b>
             <span style={{ color: q.c.dim }}>{q.where[lang]}</span>
           </Link>

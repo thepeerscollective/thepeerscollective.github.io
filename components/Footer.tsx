@@ -9,7 +9,7 @@ export default function Footer({ lang }: { lang: Lang }) {
       <div className="ft-in">
         <div>
           <Link href={href(lang, '/')} className="serif ft-logo">peerscollective</Link>
-          <p className="ft-tag">{tr(lang, 'tagline')}.</p>
+          <p className="ft-tag">{tr(lang, 'pitch')}</p>
         </div>
         <nav className="ft-col" aria-label="footer">
           <Link href={href(lang, '/') + '#work'}>{tr(lang, 'nav_work')}</Link>

@@ -1,0 +1,26 @@
+# peerscollective
+
+> peerscollective is the studio of Karina Beers, a web designer and creative director based in Kraków, Poland. She designs and codes websites, builds brands, runs instagram content and art-directs photo shoots for small businesses with character: restaurants, cafés, bakeries, bars, hair and beauty salons, dental and vet clinics, law firms, boutique lofts, interior studios, theatres. Every site is designed from scratch in Figma first, then coded (Next.js). Polish and English. Works in Kraków, across Poland and remotely.
+
+## What she does
+- Websites: one-page or multi-page, mobile first, bilingual PL/EN, a simple panel to edit menu, prices and photos, SEO basics and Google Business Profile.
+- Brand identity: logo, colours, type, mini brand book, print (menus, cards, stickers), packaging, signage, merch.
+- Instagram: feed design, post and story templates, monthly content.
+- Photo shoots: concept, moodboard and art direction.
+
+## Prices (from)
+- Website (the starter): from 2 500 PLN / €1 500
+- Brand + website (the main course): from 5 000 PLN / €3 000
+- Brand + website + feed (the tasting menu): from 7 500 PLN / €4 500
+- Trade (barter) and pay-what-you-can options exist. Exact quote after a short brief.
+
+## Pages
+- [Work](https://thepeerscollective.com/#work): 11 website projects with case studies (concept projects)
+- [Offer and prices](https://thepeerscollective.com/offer/)
+- [About Karina](https://thepeerscollective.com/about/)
+- [Contact](https://thepeerscollective.com/contact/)
+- [Polska wersja](https://thepeerscollective.com/pl/)
+
+## Contact
+- hello@thepeerscollective.com
+- instagram: @thepeerscollective

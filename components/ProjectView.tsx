@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { projects, type Lang, type Note, type Project } from '@/lib/projects';
+import { altOf, projects, type Lang, type Note, type Project } from '@/lib/projects';
 import { tr, href } from '@/lib/i18n';
 import { u } from '@/lib/u';
 import { LangSwitch } from './bits';
@@ -55,7 +55,7 @@ export default function ProjectView({ p, lang }: { p: Project; lang: Lang }) {
         <div className="ruler-left abs" style={{ backgroundColor: ruler }} aria-hidden />
         <Link className="abs pv-crumb" href={href(lang, '/') + '#work'} style={{ color: C.bg === '#0b0a09' ? '#0b0a09' : C.bg }}>{tr(lang, 'crumbs')} {p.name}</Link>
         <div className="abs pv-img" style={{ left: u(24), top: u(24), width: u(1416), height: `calc(var(--u) * 776 - var(--crop))` }}>
-          <img src={p.shot} alt={`${p.name}, ${p.where[lang]}`} />
+          <img src={p.shot} alt={altOf(p, lang)} />
         </div>
 
         {vs && (
@@ -106,7 +106,7 @@ export default function ProjectView({ p, lang }: { p: Project; lang: Lang }) {
           {vs ? (
             <div className="pvm-bad"><BadSite slug={p.slug} lang={lang} /></div>
           ) : (
-            <img src={p.phone} alt={`${p.name}, ${p.where[lang]}`} />
+            <img src={p.phone} alt={altOf(p, lang)} />
           )}
         </div>
         <div className="pvm-bar" style={{ ['--ink' as string]: C.ink }}>{Bar}</div>

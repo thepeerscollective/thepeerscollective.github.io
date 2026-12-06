@@ -1,6 +1,8 @@
 import type { Lang } from './projects';
 
 const d = {
+  // jedno zdanie, które mówi, co robisz i dla kogo (stopka, google, chatgpt)
+  pitch: ['websites, brands, instagram and photo shoots for places people talk about: trattorias and salons, clinics and law firms, lofts and theatres. designed and coded by karina beers, in kraków, for anywhere.', 'strony, marki, instagram i sesje zdjęciowe dla miejsc, o których się mówi: trattorii i salonów, klinik i kancelarii, loftów i teatrów. projektuje i koduje karina beers, z krakowa, dla całej polski i dalej.'],
   tagline: ['web design & creative direction', 'projektowanie stron i creative direction'],
   // wolne miejsca: zmieniasz liczbę i miesiąc tutaj
   topline: ['december: 2 open spots', 'grudzień: 2 wolne miejsca'],
@@ -14,12 +16,6 @@ const d = {
   bugging: ['this is bugging me.\nfix it?', 'to mnie wkurza.\npoprawisz?'],
   warsaw: ['someone in warsaw', 'ktoś z warszawy'],
   love: ['love this', 'okej, love this'],
-  // kursory w hero: co odświeżenie jeden „normalny” i jeden „śmieszny”
-  cur_cafe: ['café owner (already ordered)', 'właścicielka kawiarni (już zamówiła)'],
-  cur_regular: ['a regular, third visit', 'stała klientka, trzecia wizyta'],
-  cur_mom: ['your mom', 'twoja mama'],
-  cur_ex: ['your ex (just checking)', 'twój ex (tylko sprawdza)'],
-  cur_comp: ['your competitor (taking a screenshot)', 'konkurencja (robi screena)'],
   better: ['better.', 'lepiej.'],
   drag: ['↖ drag the c until it sits right', '↖ przesuń c na swoje miejsce'],
   drag_m: ['↖ drag the c until it sits right', '↖ przesuń c na miejsce'],
