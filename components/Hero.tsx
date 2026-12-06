@@ -96,7 +96,6 @@ export default function Hero({ lang }: { lang: Lang }) {
 
         {!fixed && (
           <>
-            <div className="hand abs bug" style={{ left: u(733), top: vy(635), fontSize: u(40), transform: 'rotate(-4deg)' }}>{tr(lang, 'bugging')}</div>
             <svg className="abs" style={{ left: u(676), top: vy(554), width: u(72), height: u(82), overflow: 'visible' }} viewBox="0 0 72 82" aria-hidden>
               <path d="M66 78 C 50 50, 30 30, 6 6" fill="none" stroke="#ff3b30" strokeWidth="2.5" strokeLinecap="round" />
               <path d="M6 6 L 8 22 M6 6 L 21 9" fill="none" stroke="#ff3b30" strokeWidth="2.5" strokeLinecap="round" />
@@ -108,6 +107,7 @@ export default function Hero({ lang }: { lang: Lang }) {
         )}
         <Cursor fy={vy} x={fixed ? 311 : 240} y={fixed ? 717 : 640} color="#7cc4ff" label={tr(lang, 'warsaw')} bubble={fixed ? tr(lang, 'satisfying') : tr(lang, 'love')} style={{ transition: 'left 1.2s, top 1.2s' }} />
 
+        <div className="abs bug" style={{ left: u(fixed ? 1000 : 733), top: vy(fixed ? 640 : 635), fontSize: u(fixed ? 32 : 40), transition: 'left .6s, top .6s, font-size .6s' }}><Strike lang={lang} on={fixed} /></div>
         {fixed && (
           <>
             <Confetti on key={'c' + boom} />
@@ -151,9 +151,8 @@ export default function Hero({ lang }: { lang: Lang }) {
               <span aria-hidden>ollective</span>
             </span>
           </div>
-          {!fixed ? (
-            <div className="hand mh-bug">{tr(lang, 'bugging')}</div>
-          ) : (
+          <div className={'mh-bug' + (fixed ? ' done' : '')}><Strike lang={lang} on={fixed} /></div>
+          {fixed && (
             <div className="mh-after">
               <p className="msub">{tr(lang, 'tagline')}.</p>
               <p className="mmade">{tr(lang, 'made_by')}</p>
@@ -164,6 +163,17 @@ export default function Hero({ lang }: { lang: Lang }) {
         <p className="mdim mh-hint">{fixed ? '' : tr(lang, 'drag_m')}</p>
       </div>
     </section>
+  );
+}
+
+/** the red note: after the fix it gets crossed out and corrected by hand */
+function Strike({ lang, on }: { lang: Lang; on: boolean }) {
+  const lines = tr(lang, 'bugging').split('\n');
+  return (
+    <div className={'hand strike' + (on ? ' on' : '')}>
+      {lines.map((l, i) => <span key={i} className="st-old" style={{ transitionDelay: `${i * 0.25}s` }}>{l}</span>)}
+      <span className="st-new" aria-hidden={!on}>{tr(lang, 'better')}</span>
+    </div>
   );
 }
 

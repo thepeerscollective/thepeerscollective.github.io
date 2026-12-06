@@ -16,6 +16,7 @@ const d = {
   love: ['love this', 'okej, love this'],
   salon: ['a salon owner', 'właścicielka salonu'],
   competitor: ['your competitor', 'twoja konkurencja'],
+  better: ['better.', 'lepiej.'],
   drag: ['↖ drag the c until it sits right', '↖ przesuń c na swoje miejsce'],
   drag_m: ['↖ drag the c until it sits right', '↖ przesuń c na miejsce'],
   now: ['v12, now', 'v12, teraz'],
@@ -56,7 +57,7 @@ const d = {
   hi: ["hi, i'm karina beers.", 'hej, jestem karina beers.'],
   inspect_me: ['inspect me', 'pokaż detale'],
   // footer
-  made_remote: ['made remotely, pixel perfect (we checked) © 2026', 'pracujemy zdalnie, piksel w piksel (sprawdzałyśmy) © 2026'],
+  made_remote: ['made remotely. © 2026', 'pracujemy zdalnie. © 2026'],
   top: ['back to top ↑', 'do góry ↑'],
 } as const;
 

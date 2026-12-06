@@ -237,7 +237,7 @@ function Sent({ lang, no }: { lang: Lang; no: string }) {
     <main className="sent page" id="top">
       <SiteBar lang={lang} on="contact" />
       <div className="sent-in">
-        {fixed && <span className="toast sent-toast" role="status">{L(lang, '✓ pixel perfect. order sent.', '✓ piksel w piksel. zamówienie poszło.')}</span>}
+        {fixed && <span className="toast sent-toast" role="status">{L(lang, 'order sent.', 'zamówienie poszło.')}</span>}
         <p className="serif sent-word" aria-hidden>peers<span className={'sent-c' + (fixed ? ' ok' : '')}>c</span>ollective</p>
         <div style={{ position: 'absolute', inset: 0, ['--u' as string]: 'calc(100vw / 1440)' }}><Confetti on={fixed} /></div>
         <p className="sent-sub">{L(lang, 'we reply within 24 h. usually faster.', 'odpisujemy w 24 h. zwykle szybciej.')}</p>
