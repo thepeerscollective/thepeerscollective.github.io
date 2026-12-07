@@ -193,10 +193,9 @@ a { color: inherit; text-decoration: none; }
 .pv-img { overflow: hidden; z-index: 1; }
 .pv-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; animation: pvin .7s cubic-bezier(.2,.8,.2,1); }
 @keyframes pvin { from { transform: scale(1.04); opacity: 0; } }
-.pv-img img.pv-long { height: auto; object-fit: initial; animation: pvin .7s cubic-bezier(.2,.8,.2,1), pvscroll var(--dur) ease-in-out 2.5s infinite alternate; }
-.pv-img:hover img.pv-long { animation-play-state: running, paused; }
-@keyframes pvscroll { 0%, 6% { transform: translateY(0); } 94%, 100% { transform: translateY(var(--end)); } }
-@media (prefers-reduced-motion: reduce) { .pv-img img.pv-long { animation: none; } }
+.pv-scroll { width: 100%; height: 100%; overflow-y: auto; overscroll-behavior: auto; scrollbar-width: thin; scrollbar-color: rgba(0,0,0,.35) transparent; animation: pvin .7s cubic-bezier(.2,.8,.2,1); }
+.pv-scroll:focus-visible { outline: 2px solid #ff3b30; outline-offset: -2px; }
+.pv-img .pv-scroll img { width: 100%; height: auto; display: block; object-fit: initial; animation: none; }
 .pv-bad { z-index: 8; overflow: hidden; animation: slidein .45s cubic-bezier(.2,.8,.2,1); }
 @keyframes slidein { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 .bad { position: relative; width: 100%; height: 100%; overflow: hidden; }

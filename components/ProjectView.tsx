@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { altOf, projects, type Lang, type Note, type Project } from '@/lib/projects';
 import { tr, href } from '@/lib/i18n';
 import { u } from '@/lib/u';
@@ -56,7 +56,7 @@ export default function ProjectView({ p, lang }: { p: Project; lang: Lang }) {
         <Link className="abs pv-crumb" href={href(lang, '/') + '#work'} style={{ color: C.bg === '#0b0a09' ? '#0b0a09' : C.bg }}>{tr(lang, 'crumbs')} {p.name}</Link>
         <div className="abs pv-img" style={{ left: u(24), top: u(24), width: u(1416), height: `calc(var(--u) * 776 - var(--crop))` }}>
           {p.long && !inspect && !vs
-            ? <img className="pv-long" src={p.long.src} alt={altOf(p, lang)} style={{ ['--end' as string]: `calc(var(--u) * ${-(p.long.h - 776)})`, ['--dur' as string]: `${Math.round((p.long.h - 776) / 110)}s` }} />
+            ? <LongShot src={p.long.src} alt={altOf(p, lang)} />
             : <img src={p.shot} alt={altOf(p, lang)} />}
         </div>
 
@@ -167,6 +167,35 @@ function Steal({ p, lang, onClose, mobile }: { p: Project; lang: Lang; onClose: 
       </div>
     </div>
   );
+}
+
+/** the long screenshot: scroll it yourself; when nobody touches it for a few seconds it drifts on its own to show it scrolls */
+function LongShot({ src, alt }: { src: string; alt: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current; if (!el) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let last = performance.now() - 1500, raf = 0, prev = performance.now(), mine = false, pos = 0, waitUntil = 0, back = false;
+    const user = () => { last = performance.now(); back = false; };
+    const onScroll = () => { if (mine) { mine = false; return; } user(); pos = el.scrollTop; };
+    el.addEventListener('wheel', user, { passive: true });
+    el.addEventListener('touchstart', user, { passive: true });
+    el.addEventListener('pointerdown', user);
+    el.addEventListener('scroll', onScroll, { passive: true });
+    const tick = (t: number) => {
+      const dt = Math.min(64, t - prev); prev = t;
+      const max = el.scrollHeight - el.clientHeight;
+      if (max > 0 && t - last > 4000 && t > waitUntil) {
+        if (back) { pos -= dt * 1.6 * (el.clientWidth / 1416); if (pos <= 0) { pos = 0; back = false; waitUntil = t + 2500; } }
+        else { pos += dt * 0.07 * (el.clientWidth / 1416); if (pos >= max) { pos = max; back = true; waitUntil = t + 2500; } }
+        mine = true; el.scrollTop = pos;
+      } else pos = el.scrollTop;
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => { cancelAnimationFrame(raf); el.removeEventListener('wheel', user); el.removeEventListener('touchstart', user); el.removeEventListener('pointerdown', user); el.removeEventListener('scroll', onScroll); };
+  }, [src]);
+  return <div className="pv-scroll" ref={ref} tabIndex={0} aria-label={alt}><img src={src} alt={alt} /></div>;
 }
 
 function hexa(h: string, a: number) {
