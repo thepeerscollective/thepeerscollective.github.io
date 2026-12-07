@@ -63,6 +63,11 @@ export default function ProjectView({ p, lang }: { p: Project; lang: Lang }) {
             <BadSite slug={p.slug} lang={lang} />
           </div>
         )}
+        {vs && p.vsShot && (
+          <div className="abs pv-img" style={{ left: u(734), top: u(24), width: u(706), height: `calc(var(--u) * 776 - var(--crop))` }}>
+            <img src={p.vsShot} alt={altOf(p, lang)} />
+          </div>
+        )}
         {vs && (
           <>
             <div className="abs" style={{ left: u(731), top: u(24), width: u(3), height: `calc(var(--u) * 776 - var(--crop))`, background: C.ink, zIndex: 9 }} aria-hidden />

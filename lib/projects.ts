@@ -13,6 +13,8 @@ export type Project = {
   live: string;
   shot: string;
   phone: string;
+  /** optional right-half picture for the vs view, when the real shot's right half hides the point */
+  vsShot?: string;
   where: T; // "bakery & coffee, london"
   meta: T; // bar line
   scope: T; // case study second line
@@ -294,7 +296,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'mieta',
-    outcome: t('You hear the drill before you come, and you add up the bill yourself before the first visit.', 'Wiertło słyszysz, zanim przyjdziesz, a rachunek liczysz sam jeszcze przed pierwszą wizytą.'),
+    outcome: t('You hear the drill before you come, and you add up the bill before the first visit.', 'Wiertło słyszysz, zanim przyjdziesz, a rachunek liczysz jeszcze przed pierwszą wizytą.'),
     cats: ['look', 'calm'],
     n: 5,
     name: 'mięta',
@@ -302,6 +304,7 @@ export const projects: Project[] = [
     live: '/mieta/',
     shot: '/w/mieta-dentysta-krakow-projekt-strony.webp',
     phone: '/a/mieta-dentysta-krakow-strona-na-telefon.webp',
+    vsShot: '/a/mieta-dentysta-krakow-vs.webp',
     where: t("dental clinic, kraków", "stomatologia, kraków"),
     meta: t("dental clinic, kraków, concept | creative direction, design, code", "stomatologia, kraków, koncept | creative direction, design, kod"),
     scope: t("dental clinic, kraków podgórze\nbrand identity, photo direction, website, booking", "stomatologia, kraków podgórze\nidentyfikacja, fotografia, strona, rezerwacje"),
@@ -311,7 +314,7 @@ export const projects: Project[] = [
     sameLine: t("same chair. different website.", "ten sam fotel. inna strona."),
     c: { bg: '#eef4ef', ink: '#1f5c42', dim: '#7d9a8a', panel: '#e2ece5', soft: '#e2ece5', window: '#fbfaf6', body: '#4f6b60', btnInk: '#eef4ef', visitBg: '#1f5c42', visitInk: '#eef4ef', caseBg: '#eef4ef', tile: '#fbfaf6', tileBig: '#d7ecdf', next: '#1f5c42' },
     noteBg: 'rgba(238,244,239,.86)',
-    swatchAt: [72, 128],
+    swatchAt: [800, 124],
     tricks: [
       { title: t("the drill goes quiet", "wiertło cichnie"), desc: t("press play, then switch to our headphones: 78 dB drops to 56.", "włączasz wiertło i przełączasz na nasze słuchawki: z 78 dB robi się 56."), short: t("hear it before you come", "posłuchaj, zanim przyjdziesz"), img: '/a/l/mt-t0-0.webp', frames: ["/a/l/mt-t0-0.webp", "/a/l/mt-t0-1.webp"], tags: [t("no headphones", "bez słuchawek"), t("with headphones", "w słuchawkach")] },
       { title: t("a price card you fill in", "kartka z ceną"), desc: t("tick treatments in the price list, they land on a handwritten plan with the total. save it as a pdf.", "zaznaczasz zabiegi w cenniku, a lądują na odręcznym planie z sumą. zapisujesz go jako pdf."), short: t("the bill before the chair", "rachunek przed fotelem"), img: '/a/l/mt-t1-0.webp', frames: ["/a/l/mt-t1-0.webp", "/a/l/mt-t1-1.webp"], tags: [t("empty card", "pusta kartka"), t("2 030–2 830 zł", "2 030–2 830 zł")] },
@@ -320,21 +323,20 @@ export const projects: Project[] = [
     stealNote: t('the bits people screenshot.\nthen: "make it mine"', 'rzeczy, które ludzie screenują.\npotem: „chcę taki”'),
     stealNotePos: { x: 640, y: 360, r: -3 },
     vsNotes: [
-      { x: 800, y: 612, r: -2, text: t("headphones on the chair,\nthe free slot under them", "słuchawki na fotelu,\nwolny termin pod nimi"), to: [880, 714] },
-      { x: 1150, y: 150, r: 2, text: t("the first screen is a player,\nnot a promise", "pierwszy ekran to odtwarzacz,\nnie obietnica") },
+      { x: 1090, y: 160, r: 2, text: t("the first screen is a player,\nnot a promise", "pierwszy ekran to odtwarzacz,\nnie obietnica"), to: [1100, 324] },
+      { x: 1120, y: 612, r: -2, text: t("a headphone switch instead of\n\"a friendly atmosphere\"", "przełącznik słuchawek\nzamiast „miłej atmosfery”"), to: [1250, 528] },
     ],
     inspectNotes: [
-      { x: 380, y: 180, r: -2, text: t("a plain, tight grotesk.\nno clipart teeth", "prosty, zbity grotesk.\nzero ząbków z clipartu"), to: [330, 262] },
-      { x: 600, y: 330, r: 2, text: t("handwriting only where\na person would write", "pismo odręczne tylko tam,\ngdzie pisałby człowiek"), to: [540, 372] },
-      { x: 330, y: 690, r: -2, text: t("the dB number is\nthe biggest thing here", "liczba dB jest\ntu największa"), to: [140, 612] },
-      { x: 1080, y: 96, r: 0, text: t("paper + bottle green.\nmint is the sound.", "papier + butelkowa zieleń.\nmięta to dźwięk.") },
+      { x: 590, y: 262, r: -2, text: t("a plain grotesk, set tight.\nno clipart teeth", "prosty grotesk, ciasno złożony.\nzero ząbków z clipartu"), to: [445, 285] },
+      { x: 700, y: 404, r: 2, text: t("78 dB is the real drill.\nin the headphones it's 56", "78 dB to prawdziwe wiertło.\nw słuchawkach robi się 56"), to: [612, 478] },
+      { x: 800, y: 560, r: -1, text: t("handwriting only where\na person would write", "pismo odręczne tylko tam,\ngdzie pisałby człowiek"), to: [290, 528] },
+      { x: 1100, y: 120, r: 0, text: t("paper and bottle green.\nmint only on what plays", "papier i butelkowa zieleń.\nmięta tylko na tym, co gra") },
     ],
     inspectChips: [
-      { x: 72, y: 236, text: t("display: schibsted grotesk", "nagłówek: schibsted grotesk") },
-      { x: 560, y: 412, text: t("hand: caveat", "odręczne: caveat") },
-      { x: 250, y: 588, text: t("labels: jetbrains mono", "etykiety: jetbrains mono") },
-      { x: 705, y: 268, text: t('68'), kind: 'num' },
-      { x: 620, y: 440, text: t('78'), kind: 'num' },
+      { x: 330, y: 330, text: t("display: schibsted grotesk", "nagłówek: schibsted grotesk") },
+      { x: 340, y: 503, text: t("hand: caveat", "odręczne: caveat") },
+      { x: 794, y: 700, text: t("labels: jetbrains mono", "etykiety: jetbrains mono") },
+      { x: 572, y: 196, text: t('57'), kind: 'num' },
     ],
     swatches: [
       { name: t("paper", "papier"), hex: '#F5F3EE' },
@@ -347,7 +349,7 @@ export const projects: Project[] = [
       { label: t("display: schibsted grotesk", "nagłówek: schibsted grotesk"), sample: '', font: '', size: 0, img: '/a/mt-type-display.webp', imgW: 312 },
       { label: t("hand: caveat", "odręczne: caveat"), sample: '', font: '', size: 0, img: '/a/mt-type-italic.webp', imgW: 200 },
       { label: t("body: schibsted grotesk", "tekst: schibsted grotesk"), sample: '', font: '', size: 0, img: '/a/mt-type-body.webp', imgW: 320 },
-      { label: t("labels: jetbrains mono", "etykiety: jetbrains mono"), sample: '', font: '', size: 0, img: '/a/mt-type-mono.webp', imgW: 239 },
+      { label: t("labels: jetbrains mono", "etykiety: jetbrains mono"), sample: '', font: '', size: 0, img: '/a/mt-type-mono.webp', imgW: 242 },
     ],
     aa: { font: '', img: '/a/mt-type-aa.webp', w: 119 },
     section2: t("the room", "gabinet"),
