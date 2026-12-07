@@ -193,7 +193,7 @@ a { color: inherit; text-decoration: none; }
 .pv-img { overflow: hidden; z-index: 1; }
 .pv-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; animation: pvin .7s cubic-bezier(.2,.8,.2,1); }
 @keyframes pvin { from { transform: scale(1.04); opacity: 0; } }
-.pv-scroll { width: 100%; height: 100%; overflow-y: auto; overscroll-behavior: auto; scrollbar-width: thin; scrollbar-color: rgba(0,0,0,.35) transparent; animation: pvin .7s cubic-bezier(.2,.8,.2,1); }
+.pv-scroll { width: 100%; height: 100%; overflow-y: auto; overflow-x: hidden; overscroll-behavior: auto; scrollbar-width: thin; scrollbar-color: rgba(0,0,0,.35) transparent; animation: pvin .7s cubic-bezier(.2,.8,.2,1); }
 .pv-scroll:focus-visible { outline: 2px solid #ff3b30; outline-offset: -2px; }
 .pv-img .pv-scroll img { width: 100%; height: auto; display: block; object-fit: initial; animation: none; }
 .pv-bad { z-index: 8; overflow: hidden; animation: slidein .45s cubic-bezier(.2,.8,.2,1); }
@@ -677,3 +677,6 @@ a { color: inherit; text-decoration: none; }
 .mh-bug { align-self: flex-end; margin: calc(var(--m) * 26) calc(var(--m) * 34) 0 0; font-size: calc(var(--m) * 26); transition: font-size .5s, margin .5s; }
 .mh-bug.done { font-size: calc(var(--m) * 19); margin-top: calc(var(--m) * 8); }
 .mh-after { margin-top: calc(var(--m) * 14) !important; min-height: 0 !important; }
+
+.pv-scroll-in { position: relative; }
+.pv-scroll-in .pv-insp { position: absolute; }

@@ -100,6 +100,9 @@ export const projects: Project[] = [
       { x: 1030, y: 532, r: -2, text: t('the "fresh out" timer runs live.\na reason to come now', 'licznik „z pieca” liczy na żywo.\npowód, żeby przyjść teraz'), to: [1290, 466] },
       { x: 1040, y: 352, r: 0, text: t('red from the butter wrapper.\nnot a pantone, a wrapper.', 'czerwień z papierka od masła.\nnie pantone, papierek.') },
       { x: 180, y: 636, r: -2, text: t('the nav is a tray,\nlike the counter', 'menu to taca,\njak na ladzie'), to: [505, 750] },
+      { x: 330, y: 1800, r: -2, text: t('every tray says when it\nleft the oven', 'każda blacha mówi,\nkiedy wyszła z pieca'), to: [205, 1308] },
+      { x: 900, y: 1800, r: 2, text: t("yesterday's bake, half price,\nwith a ½ sticker", 'wczorajsze za pół ceny,\nz naklejką ½'), to: [1300, 1410] },
+      { x: 640, y: 2378, r: -2, text: t('type and the piping bag\nwrites it on the cake', 'wpisujesz, a rękaw\npisze to na torcie'), to: [905, 2700] },
     ],
     inspectChips: [
       { x: 350, y: 92, text: t('logo: cherry bomb one', 'logo: cherry bomb one') },
@@ -108,6 +111,8 @@ export const projects: Project[] = [
       { x: 878, y: 196, text: t('script: yellowtail', 'odręczny: yellowtail') },
       { x: 556, y: 180, text: t('48'), kind: 'num' },
       { x: 1150, y: 496, text: t('label: dm mono, caps', 'etykieta: dm mono, wersaliki') },
+      { x: 960, y: 2905, text: t('on the cake: yellowtail', 'na torcie: yellowtail') },
+      { x: 620, y: 2110, text: t('122'), kind: 'num' },
     ],
     swatches: [
       { name: t('pink', 'róż'), hex: '#FFDCE6' },
@@ -165,12 +170,16 @@ export const projects: Project[] = [
       { x: 850, y: 545, r: 2, text: t('GNAM, huge.\nreadable from the tram', 'GNAM, ogromne.\nwidać z tramwaju'), to: [805, 610] },
       { x: 850, y: 640, r: -2, text: t("the waiter's pen:\nthe red italic bits", 'długopis kelnera:\nczerwone kursywy'), to: [1112, 705] },
       { x: 1110, y: 340, r: 0, text: t('paper, tomato, egg yolk:\nkitchen colours', 'papier, pomidor, żółtko:\nkolory z kuchni') },
+      { x: 880, y: 1290, r: -2, text: t("polaroids from nonna's album", 'polaroidy z albumu nonny'), to: [1300, 1005] },
+      { x: 290, y: 1905, r: 2, text: t('the tablecloth is the menu:\npick a plate', 'obrus to menu:\nwybierasz talerz'), to: [235, 2150] },
+      { x: 960, y: 2722, r: -2, text: t('the waiter circles\nwhat he would order', 'kelner zakreśla to,\nco sam by zamówił'), to: [1110, 3098] },
     ],
     inspectChips: [
       { x: 163, y: 94, text: t('labels: ibm plex mono', 'etykiety: ibm plex mono') },
       { x: 88, y: 500, text: t('display: inter black', 'nagłówek: inter black') },
       { x: 270, y: 500, text: t('233'), kind: 'num' },
       { x: 256, y: 300, text: t('handwritten: instrument serif italic', 'odręczne: instrument serif italic') },
+      { x: 430, y: 920, text: t('114'), kind: 'num' },
     ],
     swatches: [
       { name: t('carta'), hex: '#FFF3E3' },
@@ -222,6 +231,9 @@ export const projects: Project[] = [
       { x: 84, y: 700, r: -2, text: t('dakdak in hangul, set\nlike a neon sign at 2am', 'dakdak po koreańsku,\njak neon o 2 w nocy'), to: [300, 610] },
       { x: 1010, y: 94, r: 0, text: t('the order number ticks up\nlike the screen at the counter', 'numer zamówienia rośnie\njak ekran przy ladzie'), to: [1150, 250] },
       { x: 990, y: 645, r: -2, text: t('the address runs down the edge,\nlike a sign on the corner', 'adres biegnie pionowo przy krawędzi,\njak szyld na rogu'), to: [1415, 700] },
+      { x: 930, y: 980, r: -2, text: t('tap a sauce:\nthe whole site turns that colour', 'kliknij sos:\ncała strona zmienia kolor'), to: [760, 1120] },
+      { x: 60, y: 1975, r: -2, text: t('photo-booth strips\ndevelop as you scroll', 'paski z fotobudki\nwywołują się przy przewijaniu'), to: [735, 1720] },
+      { x: 560, y: 2905, r: 2, text: t('an order slip like\nthe one at pick-up', 'kartka zamówienia jak\nta przy odbiorze'), to: [720, 2650] },
     ],
     inspectChips: [
       { x: 90, y: 112, text: t('hangul: black han sans', 'hangul: black han sans') },
@@ -230,6 +242,8 @@ export const projects: Project[] = [
       { x: 362, y: 652, text: t('wordmark and labels: krona one', 'logotyp i etykiety: krona one') },
       { x: 1290, y: 405, text: t('53'), kind: 'num' },
       { x: 1000, y: 522, text: t('text: inter', 'tekst: inter') },
+      { x: 800, y: 770, text: t('sauces and headlines: antonio', 'sosy i nagłówki: antonio') },
+      { x: 600, y: 820, text: t('147'), kind: 'num' },
     ],
     swatches: [
       { name: t('ink', 'czerń'), hex: '#0B0A09' },
@@ -284,6 +298,9 @@ export const projects: Project[] = [
       { x: 1160, y: 290, r: 2, text: t('cut her fringe.\nit grows back 1 cm a month', 'obetnij jej grzywkę.\nodrasta 1 cm miesięcznie'), to: [1150, 245] },
       { x: 330, y: 580, r: -2, text: t('the burst = y2k teen mag', 'ta naklejka = bravo girl 2003'), to: [585, 400] },
       { x: 640, y: 650, r: 0, text: t('pink + baby blue gel.\nnothing beige.', 'róż + błękitny żel.\nzero beżu.') },
+      { x: 80, y: 1000, r: -2, text: t('every cut is a lookbook page.\nscroll and it turns', 'każda fryzura to strona\nlookbooka. przewijasz i kartkujesz'), to: [770, 1240] },
+      { x: 110, y: 1380, r: 2, text: t('the price on a sticker,\nlike in a mag', 'cena na naklejce,\njak w gazecie'), to: [620, 1462] },
+      { x: 1010, y: 2980, r: -2, text: t('hold the button:\nthe dryer blows her hair', 'przytrzymaj:\nsuszarka rozwiewa włosy'), to: [990, 2924] },
     ],
     inspectChips: [
       { x: 83, y: 28, text: t('labels: michroma', 'etykiety: michroma') },
@@ -347,6 +364,8 @@ export const projects: Project[] = [
       { x: 700, y: 404, r: 2, text: t("78 dB is the real drill.\nin the headphones it's 56", "78 dB to prawdziwe wiertło.\nw słuchawkach robi się 56"), to: [612, 478] },
       { x: 800, y: 560, r: -1, text: t("handwriting only where\na person would write", "pismo odręczne tylko tam,\ngdzie pisałby człowiek"), to: [290, 528] },
       { x: 1100, y: 120, r: 0, text: t("paper and bottle green.\nmint only on what plays", "papier i butelkowa zieleń.\nmięta tylko na tym, co gra") },
+      { x: 760, y: 806, r: -1, text: t('treatments as tracks:\nlength, loudest sound, price', 'zabiegi jak utwory:\nczas, najgłośniejszy dźwięk, cena'), to: [850, 1005] },
+      { x: 70, y: 1995, r: 2, text: t('click the sofa, the chair,\nthe books on the table', 'klikasz kanapę, fotel,\nksiążki na stoliku'), to: [768, 2009] },
     ],
     inspectChips: [
       { x: 330, y: 330, text: t("display: schibsted grotesk", "nagłówek: schibsted grotesk") },

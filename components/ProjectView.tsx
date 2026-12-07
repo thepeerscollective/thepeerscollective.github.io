@@ -55,8 +55,8 @@ export default function ProjectView({ p, lang }: { p: Project; lang: Lang }) {
         <div className="ruler-left abs" style={{ backgroundColor: ruler }} aria-hidden />
         <Link className="abs pv-crumb" href={href(lang, '/') + '#work'} style={{ color: C.bg === '#0b0a09' ? '#0b0a09' : C.bg }}>{tr(lang, 'crumbs')} {p.name}</Link>
         <div className="abs pv-img" style={{ left: u(24), top: u(24), width: u(1416), height: `calc(var(--u) * 776 - var(--crop))` }}>
-          {p.long && !inspect && !vs
-            ? <LongShot src={p.long.src} alt={altOf(p, lang)} />
+          {p.long && !vs
+            ? <LongShot src={p.long.src} alt={altOf(p, lang)}>{inspect && <InspectLayer p={p} lang={lang} h={p.long.h} sx={sx} sy={sy} nb={nb} />}</LongShot>
             : <img src={p.shot} alt={altOf(p, lang)} />}
         </div>
 
@@ -79,23 +79,7 @@ export default function ProjectView({ p, lang }: { p: Project; lang: Lang }) {
           </>
         )}
 
-        {inspect && (
-          <div className="abs pv-insp" style={{ left: 0, top: 0, width: '100%', height: `calc(var(--u) * 800 - var(--crop))` }}>
-            <div className="abs" style={{ left: u(24), top: u(24), width: u(1416), height: `calc(var(--u) * 776 - var(--crop))`, background: 'rgba(23,5,7,.35)' }} />
-            {p.inspectChips.map((c, i) => (
-              <span key={i} className={'abs chip' + (c.kind === 'num' ? ' num' : '')} style={{ left: u(c.x), top: u(c.y) }}>{c.text[lang]}</span>
-            ))}
-            {p.swatches.map((s, i) => (
-              <span key={s.hex} className="abs sw" style={{ left: u(sx + i * 64), top: u(sy) }}>
-                <i style={{ background: s.hex }} />{s.hex}
-              </span>
-            ))}
-            <Arrows notes={p.inspectNotes} color={p.slug === 'grzywka' ? '#fff' : '#ff3b30'} />
-            {p.inspectNotes.map((n, i) => (
-              <div key={i} className="hand abs pv-note" style={{ left: u(n.x), top: u(n.y), fontSize: u(26), transform: `rotate(${n.r ?? 0}deg)`, color: p.slug === 'grzywka' ? '#fff' : '#ff3b30', background: nb }}>{n.text[lang]}</div>
-            ))}
-          </div>
-        )}
+        {inspect && !p.long && <div className="abs" style={{ left: u(24), top: u(24), width: u(1416), height: `calc(var(--u) * 776 - var(--crop))`, overflow: 'hidden', zIndex: 7, pointerEvents: 'none' }}><InspectLayer p={p} lang={lang} h={776} sx={sx} sy={sy} nb={nb} /></div>}
 
         <div className="abs pv-bar" style={{ left: u(24), top: `calc(var(--u) * 800 - var(--crop))`, width: u(1416), height: u(100), background: inspect ? '#170507' : C.bg, borderTop: `1px solid ${inspect ? '#3a1a20' : C.ink}`, ['--ink' as string]: inspect ? '#fff4e2' : C.ink }}>
           {Bar}
@@ -169,8 +153,31 @@ function Steal({ p, lang, onClose, mobile }: { p: Project; lang: Lang; onClose: 
   );
 }
 
+/** notes, font chips, sizes and swatches, in frame coordinates (the screenshot starts at 24,24). h = screenshot height */
+function InspectLayer({ p, lang, h, sx, sy, nb }: { p: Project; lang: Lang; h: number; sx: number; sy: number; nb?: string }) {
+  const H = h + 24;
+  const ink = p.slug === 'grzywka' ? '#fff' : '#ff3b30';
+  return (
+    <div className="abs pv-insp" style={{ left: u(-24), top: u(-24), width: u(1440), height: `calc(var(--u) * ${H})` }}>
+      <div className="abs" style={{ left: u(24), top: u(24), width: u(1416), height: `calc(var(--u) * ${h})`, background: 'rgba(23,5,7,.35)' }} />
+      {p.inspectChips.map((c, i) => (
+        <span key={i} className={'abs chip' + (c.kind === 'num' ? ' num' : '')} style={{ left: u(c.x), top: u(c.y) }}>{c.text[lang]}</span>
+      ))}
+      {p.swatches.map((s, i) => (
+        <span key={s.hex} className="abs sw" style={{ left: u(sx + i * 64), top: u(sy) }}>
+          <i style={{ background: s.hex }} />{s.hex}
+        </span>
+      ))}
+      <Arrows notes={p.inspectNotes} color={ink} h={H} />
+      {p.inspectNotes.map((n, i) => (
+        <div key={i} className="hand abs pv-note" style={{ left: u(n.x), top: u(n.y), fontSize: u(26), transform: `rotate(${n.r ?? 0}deg)`, color: ink, background: nb }}>{n.text[lang]}</div>
+      ))}
+    </div>
+  );
+}
+
 /** the long screenshot: scroll it yourself; when nobody touches it for a few seconds it drifts on its own to show it scrolls */
-function LongShot({ src, alt }: { src: string; alt: string }) {
+function LongShot({ src, alt, children }: { src: string; alt: string; children?: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current; if (!el) return;
@@ -195,7 +202,7 @@ function LongShot({ src, alt }: { src: string; alt: string }) {
     raf = requestAnimationFrame(tick);
     return () => { cancelAnimationFrame(raf); el.removeEventListener('wheel', user); el.removeEventListener('touchstart', user); el.removeEventListener('pointerdown', user); el.removeEventListener('scroll', onScroll); };
   }, [src]);
-  return <div className="pv-scroll" ref={ref} tabIndex={0} aria-label={alt}><img src={src} alt={alt} /></div>;
+  return <div className="pv-scroll" ref={ref} tabIndex={0} aria-label={alt}><div className="pv-scroll-in"><img src={src} alt={alt} />{children}</div></div>;
 }
 
 function hexa(h: string, a: number) {
@@ -204,11 +211,11 @@ function hexa(h: string, a: number) {
 }
 
 /** hand-drawn pointer from a note to the thing it talks about (frame coordinates) */
-function Arrows({ notes, color }: { notes: Note[]; color: string }) {
+function Arrows({ notes, color, h = 800 }: { notes: Note[]; color: string; h?: number }) {
   const list = notes.filter((n) => n.to);
   if (!list.length) return null;
   return (
-    <svg className="abs pv-arrows" viewBox="0 0 1440 800" preserveAspectRatio="none" style={{ left: 0, top: 0, width: '100%', height: `calc(var(--u) * 800)`, zIndex: 9, pointerEvents: 'none', overflow: 'visible' }} aria-hidden>
+    <svg className="abs pv-arrows" viewBox={`0 0 1440 ${h}`} preserveAspectRatio="none" style={{ left: 0, top: 0, width: '100%', height: `calc(var(--u) * ${h})`, zIndex: 9, pointerEvents: 'none', overflow: 'visible' }} aria-hidden>
       {list.map((n, i) => {
         const [tx, ty] = n.to!;
         const sx = tx < n.x ? n.x - 6 : n.x + 40, sy = ty > n.y + 20 ? n.y + 44 : n.y + 6;
