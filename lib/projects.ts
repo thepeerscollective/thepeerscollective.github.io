@@ -15,6 +15,8 @@ export type Project = {
   phone: string;
   /** optional right-half picture for the vs view, when the real shot's right half hides the point */
   vsShot?: string;
+  /** a long screenshot (css height h at 1416 wide) that scrolls by itself in the case view, so one picture shows more than the hero */
+  long?: { src: string; h: number };
   where: T; // "bakery & coffee, london"
   meta: T; // bar line
   scope: T; // case study second line
@@ -71,6 +73,7 @@ export const projects: Project[] = [
     live: '/heavy-cream/',
     shot: '/w/heavy-cream-piekarnia-londyn-projekt-strony.webp',
     phone: '/a/heavy-cream-piekarnia-londyn-strona-na-telefon.webp',
+    long: { src: '/a/heavy-cream-piekarnia-londyn-long.webp', h: 3183 },
     vsShot: '/a/heavy-cream-piekarnia-londyn-vs.webp',
     where: t('bakery & coffee, london', 'piekarnia i kawa, londyn'),
     meta: t('bakery & coffee, london, concept | creative direction, design, code', 'piekarnia i kawa, londyn, koncept | creative direction, design, kod'),
@@ -135,6 +138,7 @@ export const projects: Project[] = [
     live: '/gnam/',
     shot: '/w/gnam-trattoria-krakow-projekt-strony.webp',
     phone: '/a/gnam-trattoria-krakow-strona-na-telefon.webp',
+    long: { src: '/a/gnam-trattoria-krakow-long.webp', h: 3819 },
     vsShot: '/a/gnam-trattoria-krakow-vs.webp',
     where: t('trattoria, kraków'),
     meta: t('trattoria, kraków, concept | creative direction, design, code', 'trattoria, kraków, koncept | creative direction, design, kod'),
@@ -193,6 +197,7 @@ export const projects: Project[] = [
     live: '/dakdak/',
     shot: '/w/dakdak-restauracja-paryz-projekt-strony.webp',
     phone: '/a/dakdak-restauracja-paryz-strona-na-telefon.webp',
+    long: { src: '/a/dakdak-restauracja-paryz-long.webp', h: 3214 },
     where: t('chicken & soju, paris', 'kurczak i soju, paryż'),
     meta: t('chicken & soju, paris, concept | creative direction, design, code', 'kurczak i soju, paryż, koncept | creative direction, design, kod'),
     scope: t('chicken & soju, paris\nbrand identity, packaging, photo booth, website', 'kurczak i soju, paryż\nidentyfikacja, opakowania, fotobudka, strona'),
@@ -252,6 +257,7 @@ export const projects: Project[] = [
     live: '/grzywka/',
     shot: '/w/grzywka-salon-fryzjerski-warszawa-projekt-strony.webp',
     phone: '/a/grzywka-salon-fryzjerski-warszawa-strona-na-telefon.webp',
+    long: { src: '/a/grzywka-salon-fryzjerski-warszawa-long.webp', h: 3740 },
     vsShot: '/a/grzywka-salon-fryzjerski-warszawa-vs.webp',
     where: t('hair salon, warszawa', 'salon fryzjerski, warszawa'),
     meta: t('hair salon, warszawa, concept | creative direction, design, code', 'salon fryzjerski, warszawa, koncept | creative direction, design, kod'),
@@ -313,6 +319,7 @@ export const projects: Project[] = [
     live: '/mieta/',
     shot: '/w/mieta-dentysta-krakow-projekt-strony.webp',
     phone: '/a/mieta-dentysta-krakow-strona-na-telefon.webp',
+    long: { src: '/a/mieta-dentysta-krakow-long.webp', h: 2866 },
     vsShot: '/a/mieta-dentysta-krakow-vs.webp',
     where: t("dental clinic, kraków", "stomatologia, kraków"),
     meta: t("dental clinic, kraków, concept | creative direction, design, code", "stomatologia, kraków, koncept | creative direction, design, kod"),

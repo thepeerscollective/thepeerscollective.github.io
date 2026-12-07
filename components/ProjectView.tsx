@@ -55,7 +55,9 @@ export default function ProjectView({ p, lang }: { p: Project; lang: Lang }) {
         <div className="ruler-left abs" style={{ backgroundColor: ruler }} aria-hidden />
         <Link className="abs pv-crumb" href={href(lang, '/') + '#work'} style={{ color: C.bg === '#0b0a09' ? '#0b0a09' : C.bg }}>{tr(lang, 'crumbs')} {p.name}</Link>
         <div className="abs pv-img" style={{ left: u(24), top: u(24), width: u(1416), height: `calc(var(--u) * 776 - var(--crop))` }}>
-          <img src={p.shot} alt={altOf(p, lang)} />
+          {p.long && !inspect && !vs
+            ? <img className="pv-long" src={p.long.src} alt={altOf(p, lang)} style={{ ['--end' as string]: `calc(var(--u) * ${-(p.long.h - 776)})`, ['--dur' as string]: `${Math.round((p.long.h - 776) / 110)}s` }} />
+            : <img src={p.shot} alt={altOf(p, lang)} />}
         </div>
 
         {vs && (
