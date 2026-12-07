@@ -27,7 +27,7 @@ export default function ProjectView({ p, lang }: { p: Project; lang: Lang }) {
   const onToggle = () => { setInspect((v) => !v); setVs(false); };
   const onVs = () => { setVs((v) => !v); setInspect(false); };
   const showSteal = steal && !inspect && !vs;
-  const [sx, sy] = SWATCH_AT[p.slug] ?? p.swatchAt ?? [1100, 60];
+  const [sx, sy] = p.swatchAt ?? SWATCH_AT[p.slug] ?? [1100, 60];
   const nb = NOTE_BG[p.slug] ?? p.noteBg;
 
   const Bar = (

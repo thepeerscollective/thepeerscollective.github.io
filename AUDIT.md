@@ -10,6 +10,10 @@ przy każdym projekcie, po kolei:
 6. widoczność: tytuł i opis w google, obrazek og, opisy zdjęć
 7. działanie: nic się nie zacina, triki da się dokończyć (np. zjeść croissanta do końca), brak wpisanych z góry / zaznaczonych odpowiedzi (przykłady tylko jako szary placeholder), brak spoilerów (np. lista, w co zmieni się imię)
 8. anti ai slop: kropki-separatory, emoji jako ikony, numerowanie bez sensu, poświata, ogólne hasła, stock, fade-up wszędzie, karty w kartach
+9. „jak to jest zrobione”: włączyć i obejrzeć na komputerze i telefonie. każda notatka mówi prawdę o tym, co widać na screenie (font, rozmiar, kolor, zachowanie). strzałka kończy się dokładnie na rzeczy, o której mowa. etykiety fontów leżą na tekście w tym foncie. liczby (rozmiary) zmierzone na stronie, nie zgadnięte. próbki kolorów i notatki nie zasłaniają tekstu. po każdej zmianie screena wszystko ustawić od nowa.
+10. „vs. zwykły dentysta / kawiarnia…”: po prawej widać to, o czym mówią notatki (jeśli główna rzecz jest po lewej stronie screena, osobny obrazek vsShot). notatki odnoszą się do tego, co widać po lewej.
+11. triki w case study: klatki z tym samym kadrem (bez przeskoków), bez uciętych napisów na brzegach, opis i tagi zgodne z tym, co robi strona teraz.
+12. sprawdzić wszystko na żywo, nie tylko kod: klikać każdy link (stopka też), przejść formularze i rezerwację do końca, porównać terminy / ceny / godziny między miejscami.
 
 kolejność: heavy cream → gnam → dakdak → grzywka → mięta → karta → lipińska kruk → zakład 58 → moduł → radiowa 58 → pod zegarem
 status: heavy cream, gnam, dakdak, grzywka, mięta zrobione (mięta przebudowana: dźwięk, kartka z ceną, poczekalnia). następna: karta.
