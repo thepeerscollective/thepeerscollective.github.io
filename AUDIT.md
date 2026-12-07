@@ -12,6 +12,7 @@ przy każdym projekcie, po kolei:
 8. anti ai slop: kropki-separatory, emoji jako ikony, numerowanie bez sensu, poświata, ogólne hasła, stock, fade-up wszędzie, karty w kartach
 
 kolejność: heavy cream → gnam → dakdak → grzywka → mięta → karta → lipińska kruk → zakład 58 → moduł → radiowa 58 → pod zegarem
+status: heavy cream, gnam, dakdak, grzywka, mięta zrobione (mięta przebudowana: dźwięk, kartka z ceną, poczekalnia). następna: karta.
 
 ## naturalny polski (każdy tekst PL)
 
