@@ -399,7 +399,7 @@ export const projects: Project[] = [
     n: 6,
     name: 'pod lampą',
     short: 'pl',
-    live: '/pod-lampa/',
+    live: '/karta/',
     shot: '/w/pod-lampa-weterynarz-krakow-projekt-strony.webp',
     phone: '/a/pod-lampa-weterynarz-krakow-strona-na-telefon.webp',
     long: { src: '/a/pod-lampa-weterynarz-krakow-long.webp', h: 3785 },
