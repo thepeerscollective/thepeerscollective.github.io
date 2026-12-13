@@ -16,7 +16,7 @@ przy każdym projekcie, po kolei:
 12. sprawdzić wszystko na żywo, nie tylko kod: klikać każdy link (stopka też), przejść formularze i rezerwację do końca, porównać terminy / ceny / godziny między miejscami.
 
 kolejność: heavy cream → gnam → dakdak → grzywka → mięta → pod lampą (dawniej karta) → lipińska kruk → zakład 58 → moduł → radiowa 58 → pod zegarem
-status: heavy cream, gnam, dakdak, grzywka, mięta, pod lampą zrobione (pod lampą przebudowana z karty: negatoskop z rtg, procedury krok po kroku, tryb nocny, pożegnanie). następna: lipińska kruk.
+status: heavy cream, gnam, dakdak, grzywka, mięta, pod lampą, lipińska kruk zrobione (lipińska kruk: pismo czytane przy przewijaniu, terminy jako liczby). następna: zakład 58.
 
 ## naturalny polski (każdy tekst PL)
 
