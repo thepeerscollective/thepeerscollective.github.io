@@ -15,8 +15,8 @@ przy każdym projekcie, po kolei:
 11. triki w case study: klatki z tym samym kadrem (bez przeskoków), bez uciętych napisów na brzegach, opis i tagi zgodne z tym, co robi strona teraz.
 12. sprawdzić wszystko na żywo, nie tylko kod: klikać każdy link (stopka też), przejść formularze i rezerwację do końca, porównać terminy / ceny / godziny między miejscami.
 
-kolejność: heavy cream → gnam → dakdak → grzywka → mięta → karta → lipińska kruk → zakład 58 → moduł → radiowa 58 → pod zegarem
-status: heavy cream, gnam, dakdak, grzywka, mięta zrobione (mięta przebudowana: dźwięk, kartka z ceną, poczekalnia). następna: karta.
+kolejność: heavy cream → gnam → dakdak → grzywka → mięta → pod lampą (dawniej karta) → lipińska kruk → zakład 58 → moduł → radiowa 58 → pod zegarem
+status: heavy cream, gnam, dakdak, grzywka, mięta, pod lampą zrobione (pod lampą przebudowana z karty: negatoskop z rtg, procedury krok po kroku, tryb nocny, pożegnanie). następna: lipińska kruk.
 
 ## naturalny polski (każdy tekst PL)
 
