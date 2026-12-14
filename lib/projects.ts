@@ -473,7 +473,7 @@ export const projects: Project[] = [
     vsShot: '/a/lipinska-kruk-kancelaria-krakow-vs.webp',
     where: t("law firm, kraków", "kancelaria, kraków"),
     meta: t("law firm, kraków, concept | creative direction, design, code", "kancelaria, kraków, koncept | creative direction, design, kod"),
-    scope: t("law firm, kraków, wielopole\nbrand identity, website, tools", "kancelaria, kraków, wielopole\nidentyfikacja, strona, narzędzia"),
+    scope: t("law firm, kraków, wielopole\nbrand identity, website, glossary", "kancelaria, kraków, wielopole\nidentyfikacja, strona, słownik"),
     hoverLine: t("lipińska kruk | the lawyer reads your letter with you  →  click to open", "lipińska kruk | adwokat czyta z Tobą Twoje pismo  →  kliknij, żeby otworzyć"),
     hoverNote: t("marker, red pen, sticky note", "zakreślacz, długopis, karteczka"),
     vsLabel: t("vs. a normal law firm", "vs. zwykła kancelaria"),
@@ -484,7 +484,7 @@ export const projects: Project[] = [
     tricks: [
       { title: t("marker, then pen", "zakreślacz, potem długopis"), desc: t("the letter reads itself once you see it: the marker goes over the legal words, the red pen crosses them out and writes what they mean. click to go step by step.", "pismo czyta się samo, kiedy je widzisz: zakreślacz idzie po prawniczych słowach, czerwony długopis je skreśla i pisze, co znaczą. kliknięciem idziesz krok po kroku."), short: t("the letter reads itself", "pismo czyta się samo"), img: '/a/l/lk-t0-0.webp', frames: ["/a/l/lk-t0-0.webp", "/a/l/lk-t0-1.webp"], tags: [t("marked", "zakreślone"), t("in plain words", "po ludzku")] },
       { title: t("the deadline at the end", "termin na końcu"), desc: t("when the letter is read, a sticky note lands on it with the one number that matters, circled in red.", "kiedy pismo jest przeczytane, ląduje na nim żółta karteczka z jedyną liczbą, która się liczy, w czerwonym kółku."), short: t("a sticky note, one number", "karteczka, jedna liczba"), img: '/a/l/lk-t1-0.webp', frames: ["/a/l/lk-t1-0.webp", "/a/l/lk-t1-1.webp"], tags: [t("payment order", "nakaz zapłaty"), t("dismissal", "wypowiedzenie")] },
-      { title: t("deadlines as headlines", "terminy zamiast nagłówków"), desc: t("cases listed by the deadline people miss, shortest first. the last one is zero.", "sprawy ułożone według terminu, który ludzie przegapiają, od najkrótszego. ostatni to zero."), short: t("7, 14, 21, 0", "7, 14, 21, 0"), img: '/a/l/lk-t2-0.webp', frames: ["/a/l/lk-t2-0.webp", "/a/l/lk-t2-1.webp"], tags: [t("the list", "lista"), t("hover marks it", "najechanie zakreśla")] },
+      { title: t("deadlines as headlines", "terminy zamiast nagłówków"), desc: t("cases listed by the one deadline people miss, not by legal field. the last one is zero: a contract is read before you sign, not after.", "sprawy ułożone według terminu, który ludzie przegapiają, a nie według działów prawa. ostatni to zero: umowę czyta się przed podpisem, nie po."), short: t("7, 14, 21, 0", "7, 14, 21, 0"), img: '/a/l/lk-t2-0.webp', frames: ["/a/l/lk-t2-0.webp", "/a/l/lk-t2-1.webp"], tags: [t("the list", "lista"), t("hover marks it", "najechanie zakreśla")] },
     ],
     stealNote: t('the bits people screenshot.\nthen: "make it mine"', 'rzeczy, które ludzie screenują.\npotem: „chcę taki”'),
     stealNotePos: { x: 640, y: 360, r: -3 },
@@ -515,8 +515,8 @@ export const projects: Project[] = [
       { name: t("red pen", "długopis"), hex: '#D63A2F' },
     ],
     type: [
-      { label: t('logo'), sample: '', font: '', size: 0, img: '/a/lk-type-logo.webp', imgW: 168 },
-      { label: t("display: libre caslon display", "nagłówek: libre caslon display"), sample: '', font: '', size: 0, img: '/a/lk-type-display.webp', imgW: 240 },
+      { label: t('logo'), sample: '', font: '', size: 0, img: '/a/lk-type-logo.webp', imgW: 120 },
+      { label: t("display: libre caslon display", "nagłówek: libre caslon display"), sample: '', font: '', size: 0, img: '/a/lk-type-display.webp', imgW: 178 },
       { label: t("letter: tinos", "pismo: tinos"), sample: '', font: '', size: 0, img: '/a/lk-type-letter.webp', imgW: 330 },
       { label: t("pen: kalam", "długopis: kalam"), sample: '', font: '', size: 0, img: '/a/lk-type-pen.webp', imgW: 330 },
       { label: t("body: public sans", "tekst: public sans"), sample: '', font: '', size: 0, img: '/a/lk-type-body.webp', imgW: 280 },
