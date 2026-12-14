@@ -16,7 +16,7 @@ przy każdym projekcie, po kolei:
 12. sprawdzić wszystko na żywo, nie tylko kod: klikać każdy link (stopka też), przejść formularze i rezerwację do końca, porównać terminy / ceny / godziny między miejscami.
 
 kolejność: heavy cream → gnam → dakdak → grzywka → mięta → pod lampą (dawniej karta) → lipińska kruk → zakład 58 → moduł → radiowa 58 → pod zegarem
-status: heavy cream, gnam, dakdak, grzywka, mięta, pod lampą, lipińska kruk zrobione (lipińska kruk: pismo czytane przy przewijaniu, terminy jako liczby). następna: zakład 58.
+status: heavy cream, gnam, dakdak, grzywka, mięta, pod lampą, lipińska kruk, zakład 58 zrobione (lipińska kruk: pismo czyta się samo, karteczka z terminem, słownik; zakład 58: strona to radio, fonty szablon + skala + neon). następna: moduł. uwaga: każda strona ma mieć inne fonty niż reszta portfolio.
 
 ## naturalny polski (każdy tekst PL)
 
