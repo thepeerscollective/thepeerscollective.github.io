@@ -635,7 +635,7 @@ export const projects: Project[] = [
       { x: 120, y: 110, r: -2, text: t("a collage of cut-out photos,\nnot a full-width photo", "kolaż z wyciętych zdjęć,\nnie zdjęcie na całą szerokość"), to: [754, 214] },
       { x: 330, y: 800, r: 2, text: t("the slider: collage,\npencil drawing, room", "suwak: kolaż,\nrysunek kredkami, pokój"), to: [680, 721] },
       { x: 1000, y: 800, r: 0, text: t("rose, plum, olive\nand old gold", "róż, śliwka, oliwka\ni stare złoto") },
-      { x: 520, y: 905, r: 2, text: t("the projects in gold frames\non a plum wall", "realizacje w złotych ramach\nna śliwkowej ścianie"), to: [300, 1000] },
+      { x: 520, y: 905, r: 2, text: t("every frame painted\nin the colour of its flat", "każda rama pomalowana\nna kolor swojego mieszkania"), to: [300, 1000] },
       { x: 880, y: 2570, r: -2, text: t("a paint fan deck:\nevery strip is one flat", "wachlarz próbek:\nkażdy pasek to mieszkanie"), to: [467, 2575] },
       { x: 620, y: 3852, r: -2, text: t("the sets as fabric swatches\nwith pinked edges", "zestawy jak próbki tkanin,\nz ząbkowanym brzegiem"), to: [330, 3822] },
       { x: 760, y: 4157, r: 2, text: t("tick the furniture,\nthen print the cut-out", "zaznaczasz meble,\na potem drukujesz wycinankę"), to: [1276, 4512] },
