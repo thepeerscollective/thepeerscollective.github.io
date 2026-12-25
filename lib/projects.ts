@@ -259,7 +259,7 @@ export const projects: Project[] = [
     ],
     aa: { font: "'Black Han Sans', sans-serif;400" },
     section2: t('the booth & the box', 'fotobudka i pudełko'),
-    s2: { big: '/a/dk-big.webp', small: ['/a/dk-s1.webp', '/a/dk-s2.webp', '/a/dk-s3.webp'], bigNote: t('the box glows\nat 2am', 'pudełko świeci\no 2 w nocy'), smallNote: t('strips from the booth,\nnot a gallery page', 'paski z fotobudki,\nnie galeria'), bigBg: '#1e1b16' },
+    s2: { big: '/a/dk-big.webp', small: ['/a/dk-s1.webp', '/a/dk-s2.webp', '/a/dk-s3.webp'], bigNote: t('the box at 2am,\nstill too hot to hold', 'pudełko o 2 w nocy,\nza gorące, żeby trzymać'), smallNote: t('strips from the booth,\nnot a gallery page', 'paski z fotobudki,\nnie galeria'), bigBg: '#1e1b16' },
     next: { slug: 'grzywka', label: t('next →  grzywka, hair salon, warszawa', 'dalej →  grzywka, salon fryzjerski, warszawa') },
   },
   {
