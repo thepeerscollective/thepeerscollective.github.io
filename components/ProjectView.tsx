@@ -138,7 +138,7 @@ function Steal({ p, lang, onClose, mobile }: { p: Project; lang: Lang; onClose: 
         <div className="st-loop" style={{ background: C.soft }}><LoopCycle slug={p.slug} lang={lang} /></div>
         {p.tricks.map((t, i) => (
           <div key={i} className="st-row" style={{ borderTopColor: i ? hexa(title, 0.15) : 'transparent' }}>
-            <span className="st-n">0{i + 1}</span>
+            <img className="st-th" src={t.img} alt="" loading="lazy" />
             <div>
               <h3 style={{ color: title }}>{t.title[lang]}</h3>
               <p style={{ color: C.body }}>{t.desc[lang]}</p>

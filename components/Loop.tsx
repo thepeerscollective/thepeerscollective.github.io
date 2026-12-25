@@ -22,7 +22,7 @@ function Sleep() {
     <div className="lp" style={{ background: i ? '#2b0b12' : '#ffe3ea', transition: 'background .8s' }}>
       <Img src="/a/l/hc-day.webp" on={i === 0} fit="contain" />
       <Img src="/a/l/hc-night.webp" on={i === 1} fit="contain" />
-      <span className="lp-tag" style={{ background: i ? '#ffe3ea' : '#a30f1a', color: i ? '#a30f1a' : '#ffe3ea' }}>{i ? '18:01 · zzz' : '09:12 · open'}</span>
+      <span className="lp-tag" style={{ background: i ? '#ffe3ea' : '#a30f1a', color: i ? '#a30f1a' : '#ffe3ea' }}>{i ? '18:01, zzz' : '09:12, open'}</span>
     </div>
   );
 }
@@ -119,7 +119,7 @@ function Burst() {
     <div className="lp" style={{ background: '#de2a59' }}>
       <img src="/a/l/gz-after.webp" alt="" className="lp-f on" style={{ objectFit: 'cover' }} />
       <span className="lp-burst">10 NEW<br />CUTS!</span>
-      <span className="lp-bar">||| || ||| | |||| || |<small>AW26 · 49 ZŁ</small></span>
+      <span className="lp-bar">||| || ||| | |||| || |<small>AW26 / 49 ZŁ</small></span>
     </div>
   );
 }

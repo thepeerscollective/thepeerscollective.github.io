@@ -15,13 +15,13 @@ const RECEIPTS: R[] = [
     total: 'starter', time: ['2-4 weeks', '2-4 tyg.'],
   },
   {
-    n: '02', t: ['the main course', 'danie główne'], s: ['brand + website', 'marka + strona'], badge: true,
-    lines: [['everything in 01', 'wszystko z 01'], ['logo, colours, type, mini brand book', 'logo, kolory, fonty, mini księga marki'], ['print: menu + QR menu, cards, stickers', 'druk: menu + QR, wizytówki, naklejki'], ['packaging: box, cup, bag', 'opakowania: pudełko, kubek, torba'], ['social files: avatar, covers', 'grafiki do social mediów: awatar, okładki']],
+    n: '02', t: ['the main course', 'danie główne'], s: ['brand + website', 'marka + strona'],
+    lines: [['everything in the starter', 'wszystko z przystawki'], ['logo, colours, type, mini brand book', 'logo, kolory, fonty, mini księga marki'], ['print: menu + QR menu, cards, stickers', 'druk: menu + QR, wizytówki, naklejki'], ['packaging: box, cup, bag', 'opakowania: pudełko, kubek, torba'], ['social files: avatar, covers', 'grafiki do social mediów: awatar, okładki']],
     total: 'main', time: ['3-6 weeks', '3-6 tyg.'],
   },
   {
     n: '03', t: ['the tasting menu', 'menu degustacyjne'], s: ['brand + website + feed', 'marka + strona + feed'],
-    lines: [['everything in 02', 'wszystko z 02'], ['photo shoot art direction', 'art direction sesji zdjęciowej'], ['first 9 posts + post/story templates', '9 pierwszych postów + szablony'], ['2 animations for launch', '2 animacje na start'], ['launch texts + launch plan', 'teksty i plan na start']],
+    lines: [['everything in the main course', 'wszystko z dania głównego'], ['photo shoot art direction', 'art direction sesji zdjęciowej'], ['first 9 posts + post/story templates', '9 pierwszych postów + szablony'], ['2 animations for launch', '2 animacje na start'], ['launch texts + launch plan', 'teksty i plan na start']],
     total: 'tasting', time: ['6-8 weeks', '6-8 tyg.'],
   },
 ];
@@ -38,16 +38,16 @@ const ADDONS: [string, string, string, string][] = [
   ['sign / shop window', 'szyld / witryna', 'sign', ''],
   ['express mode', 'tryb ekspresowy', '+20%', 'x'],
 ];
-const STEPS: [string, string, string, string][] = [
-  ['brief', 'brief', 'we talk for 15 minutes, over coffee or a call.', 'gadamy 15 minut, przy kawie albo przez telefon.'],
-  ['figma', 'figma', 'we design everything in figma. you approve before any code.', 'projektujemy wszystko w figmie. akceptujesz, zanim powstanie kod.'],
-  ['build', 'kodowanie', 'we code it. you get a live link to click through.', 'kodujemy. dostajesz link, żeby wszystko przeklikać.'],
-  ['launch', 'premiera', 'it goes live. 30 days of fixes, on us.', 'strona startuje. 30 dni poprawek na nasz koszt.'],
+const STEPS: [string, string, string, string, string, string][] = [
+  ['brief', 'brief', 'we talk for 15 minutes, over coffee or a call.', 'gadamy 15 minut, przy kawie albo przez telefon.', '15 min', '15 min'],
+  ['figma', 'figma', 'we design everything in figma. you approve before any code.', 'projektujemy wszystko w figmie. akceptujesz, zanim powstanie kod.', '1-2 weeks', '1-2 tyg.'],
+  ['build', 'kodowanie', 'we code it. you get a live link to click through.', 'kodujemy. dostajesz link, żeby wszystko przeklikać.', '1-3 weeks', '1-3 tyg.'],
+  ['launch', 'premiera', 'it goes live. 30 days of fixes, on us.', 'strona startuje. 30 dni poprawek na nasz koszt.', 'day one + 30 days', 'dzień zero + 30 dni'],
 ];
 const FAQ: [string, string, string, string][] = [
   ['how much does it really cost?', 'ile to naprawdę kosztuje?', '"from" is the smallest scope. more pages, a shop, booking or extra packaging push it up. you get the exact price after the brief. 3 rounds of changes are always included. can\'t afford it? we trade, or you pay what you can (below).', '„od” to najmniejszy zakres. cenę podnoszą: więcej podstron, sklep, rezerwacje, dodatkowe opakowania. dokładną kwotę dostajesz po briefie. 3 rundy poprawek są zawsze w cenie. nie stać cię? jest barter albo „płać, ile możesz” (niżej).'],
   ['can I change the menu, prices and photos myself?', 'czy mogę samodzielnie zmieniać menu, ceny i zdjęcia?', 'yes. you get a simple panel. change it in a minute, no need to call us.', 'tak. dostajesz prosty panel. zmieniasz w minutę, bez dzwonienia do nas.'],
-  ['do I need photos, a logo and texts?', 'muszę mieć zdjęcia, logo i teksty?', 'no. if you have them, we use them. if not, we make them (packages 02 and 03, or add-ons).', 'nie. jak masz, używamy. jak nie, robimy (pakiety 02 i 03 albo dodatki).'],
+  ['do I need photos, a logo and texts?', 'muszę mieć zdjęcia, logo i teksty?', 'no. if you have them, we use them. if not, we make them (the main course, the tasting menu, or add-ons).', 'nie. jak masz, używamy. jak nie, robimy (danie główne, menu degustacyjne albo dodatki).'],
   ['how does payment work?', 'jak wygląda płatność?', '50% to start, 50% before the site goes live.', '50% na start, 50% przed publikacją strony.'],
   ["what if I don't like the design?", 'co, jeśli projekt mi się nie spodoba?', 'you get 3 rounds of changes in figma. you approve before we code, so no surprises.', 'masz 3 rundy poprawek w figmie. akceptujesz, zanim zakodujemy, więc nie ma niespodzianek.'],
   ['will the site show up on google?', 'czy strona będzie w google?', 'yes. we set up the seo basics and your google business profile. nobody honest promises the #1 spot.', 'tak. ustawiamy podstawy seo i wizytówkę google. nikt uczciwy nie obiecuje 1. miejsca.'],
@@ -94,7 +94,6 @@ export default function Offer({ lang }: { lang: Lang }) {
         <div className={'rcpts' + (printed ? ' printed' : '')} ref={ref}>
           {RECEIPTS.map((r, i) => (
             <Link key={r.n} href={href(lang, '/contact/') + `?pkg=${r.n}`} className="rcpt" style={{ animationDelay: `${i * 0.35}s` }} aria-label={`${T(r.t)}, ${from(r.total)}`}>
-              {r.badge && <span className="rc-badge">{L(lang, 'most picked', 'najczęściej wybierane')}</span>}
               <span className="rc-brand">peerscollective</span>
               <span className="rc-order">{L(lang, `order nº ${r.n}     table ${i + 1}`, `zamówienie nr ${r.n}     stolik ${i + 1}`)}</span>
               <span className="rc-dash" />
@@ -110,13 +109,21 @@ export default function Offer({ lang }: { lang: Lang }) {
           ))}
         </div>
 
-        <h2 className="pg-sec">{L(lang, 'add-ons', 'dodatki')}</h2>
+        <div className="of-head">
+          <h2 className="serif of-h2">{L(lang, 'anything else with that?', 'coś do tego?')}</h2>
+          <span className="hand of-aside">{L(lang, 'each one can be added later,\nafter launch too', 'każdy możesz dobrać później,\nteż po starcie strony')}</span>
+        </div>
         <ul className="addons">{ADDONS.map((a, i) => <li key={i}><span>+ {lang === 'en' ? a[0] : a[1]}</span><span>{addon(a[2], a[3])}</span></li>)}</ul>
 
-        <h2 className="pg-sec">{L(lang, 'how it goes', 'jak to wygląda')}</h2>
-        <ol className="steps">{STEPS.map((s, i) => <li key={i}><span className="st-c">0{i + 1}</span><b className="serif">{lang === 'en' ? s[0] : s[1]}</b><p>{lang === 'en' ? s[2] : s[3]}</p></li>)}</ol>
+        <div className="of-head">
+          <h2 className="serif of-h2">{L(lang, 'from coffee to launch', 'od kawy do premiery')}</h2>
+          <span className="hand of-aside">{L(lang, 'the starter takes 2-4 weeks,\nthe tasting menu up to 8', 'przystawka to 2-4 tygodnie,\nmenu degustacyjne do 8')}</span>
+        </div>
+        <ol className="steps">{STEPS.map((s, i) => <li key={i}><span className="st-t">{lang === 'en' ? s[4] : s[5]}</span><b className="serif">{lang === 'en' ? s[0] : s[1]}</b><p>{lang === 'en' ? s[2] : s[3]}</p></li>)}</ol>
 
-        <h2 className="pg-sec">{L(lang, 'questions', 'pytania')}</h2>
+        <div className="of-head">
+          <h2 className="serif of-h2">{L(lang, 'asked at the counter', 'pytania przy ladzie')}</h2>
+        </div>
         <div className="faq">
           {FAQ.map((q, i) => (
             <div key={i} className={faq === i ? 'on' : ''}>
@@ -126,15 +133,13 @@ export default function Offer({ lang }: { lang: Lang }) {
           ))}
         </div>
 
-        <h2 className="pg-sec">{L(lang, 'trade', 'wymiana')}</h2>
-        <h3 className="serif of-trade">{L(lang, "can't afford us? let's trade.", 'nie stać cię? wymieńmy się.')}</h3>
+        <h2 className="serif of-trade">{L(lang, "can't afford us? let's trade.", 'nie stać cię? wymieńmy się.')}</h2>
         <p className="of-sub">{L(lang, "we take part of the fee in kind. you keep your cash, we get something we'd buy anyway.", 'część ceny bierzemy w naturze. ty zostajesz z gotówką, my dostajemy coś, co i tak byśmy kupiły.')}</p>
         <div className="coupons">
           {COUPONS.map((c, i) => (
-            <Link key={i} href={href(lang, '/contact/') + '?pkg=trade'} className="coupon" style={{ transform: `rotate(${c[4]}deg)` }}>
+            <Link key={i} href={href(lang, '/contact/') + '?pkg=trade'} className={'coupon' + (i === COUPONS.length - 1 ? ' blank' : '')}>
               <span className="cp-k">{lang === 'en' ? c[0] : c[1]}</span>
               <span className="serif cp-v pre">{lang === 'en' ? c[2] : c[3]}</span>
-              <span className="cp-x">⇄</span>
             </Link>
           ))}
         </div>

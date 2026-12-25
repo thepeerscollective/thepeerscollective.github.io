@@ -27,3 +27,6 @@ status: wszystkie 11 zrobione: heavy cream, gnam, dakdak, grzywka, mięta, pod l
 - polskie cudzysłowy „…”, nagłówki zdaniem (wielka tylko pierwsza litera), „nr” zamiast „nº”
 - forma neutralna płciowo, gdy nie wiemy, kto czyta (nie „sama zmieniasz”)
 - zachować głos marki: małe litery, żart, luz
+
+## drugi przegląd ai slopu (25.12)
+wszystkie strony jeszcze raz: bez fade-upów, poświaty, eyebrowów, „·”, pustej numeracji, wymyślonych opinii i cytatów, trzech równych kart. case studies przemierzone po zmianach (heavy cream, gnam, dakdak, grzywka, mięta, pod lampą, lipińska kruk, pod zegarem). oferta peers: kroki jako oś czasu z czasem trwania, nagłówki zamiast eyebrowów, kupony jako jeden pasek, paragony na szynie bez plakietki.
