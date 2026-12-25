@@ -597,8 +597,9 @@ a { color: inherit; text-decoration: none; }
 .lp-ticket { position: absolute; left: 50%; top: 58%; background: #fff; color: #e5321b; font: 700 13px/1 var(--mono); padding: 8px 10px; border: 1px dashed #e5321b; animation: pull .9s cubic-bezier(.2,1.5,.4,1) both; }
 @keyframes pull { from { transform: translate(-50%, -30px) rotate(-8deg); opacity: 0; } to { transform: translate(-50%, 0) rotate(4deg); } }
 .lp-rail b { position: absolute; left: 0; right: 0; top: 14%; height: 6px; background: #131414; }
-.lp-rail span { position: absolute; top: 14%; width: 22%; height: 58%; background: #fff; border: 1px solid #131414; transform-origin: 50% 0; padding: 14px 6px 6px; font: 700 clamp(9px, 1.1vw, 13px)/1.1 'Inter', sans-serif; color: #131414; animation: swing 3s ease-in-out infinite; }
-.lp-rail span small { display: block; font: 400 7px/1.2 var(--mono); margin-bottom: 6px; }
+.lp-rail span { position: absolute; top: 14%; width: 22%; height: 58%; background: #fff; border: 1px solid #131414; transform-origin: 50% 0; padding: 3cqw 1cqw 1cqw; overflow: hidden; font: 700 3.4cqw/1.1 'Inter', sans-serif; color: #131414; animation: swing 3s ease-in-out infinite; }
+.lp-rail { container-type: inline-size; }
+.lp-rail span small { display: block; font: 400 1.6cqw/1.2 var(--mono); margin-bottom: 1.2cqw; }
 .lp-rail span:nth-of-type(1) { left: 3%; } .lp-rail span:nth-of-type(2) { left: 27%; } .lp-rail span:nth-of-type(3) { left: 51%; } .lp-rail span:nth-of-type(4) { left: 75%; }
 @keyframes swing { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(4deg); } 60% { transform: rotate(-3deg); } }
 .lp-sauce { position: absolute; left: 10px; top: 10px; font: 700 14px/1 'Antonio', sans-serif; letter-spacing: .04em; border: 1.5px solid; padding: 6px 10px; border-radius: 99px; }

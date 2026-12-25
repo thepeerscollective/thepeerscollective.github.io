@@ -60,8 +60,8 @@ export default function CaseStudy({ p, lang }: { p: Project; lang: Lang }) {
         <span className="abs cs-sec" style={{ left: u(80), top: u(400) }}>{tr(lang, 'the_brand')}</span>
         <div className="abs cs-line" style={{ left: u(80), top: u(420), width: u(1280), background: ink }} />
         <div className="abs cs-tile cs-logo" style={{ left: u(80), top: u(444), width: u(620), height: u(300) }}>
-          <img src={mock} alt={`${p.name} logo`} loading="lazy" />
-          <span className="cs-wild">{tr(lang, 'in_wild')}</span>
+          <img src={mock} alt={`${p.name} logo`} loading="lazy" style={p.mockPos ? { objectPosition: p.mockPos } : undefined} />
+          <span className="cs-wild">{p.mockLabel ? p.mockLabel[lang] : tr(lang, 'in_wild')}</span>
         </div>
         <div className="abs cs-tile" style={{ left: u(720), top: u(444), width: u(640), height: u(300), background: C.tile }} />
         {p.swatches.map((s, i) => (
@@ -135,8 +135,8 @@ export default function CaseStudy({ p, lang }: { p: Project; lang: Lang }) {
         <span className="cs-sec">{tr(lang, 'the_brand')}</span>
         <hr style={{ borderColor: ink }} />
         <div className="cs-tile cs-logo cs-mlogo">
-          <img src={mock} alt={`${p.name} logo`} loading="lazy" />
-          <span className="cs-wild">{tr(lang, 'in_wild')}</span>
+          <img src={mock} alt={`${p.name} logo`} loading="lazy" style={p.mockPos ? { objectPosition: p.mockPos } : undefined} />
+          <span className="cs-wild">{p.mockLabel ? p.mockLabel[lang] : tr(lang, 'in_wild')}</span>
         </div>
         <div className="cs-mpal" style={{ background: C.tile }}>
           {p.swatches.map((s) => (

@@ -49,6 +49,8 @@ export type Project = {
   noteBg?: string;
   swatchAt?: [number, number];
   mock?: string;
+  mockLabel?: T;
+  mockPos?: string;
   tricks: Trick[];
   stealNote: T;
   stealNotePos: { x: number; y: number; r: number; color?: string };
@@ -122,11 +124,11 @@ export const projects: Project[] = [
     ],
     type: [
       { label: t('logo: cherry bomb one'), sample: '', font: '', size: 0, img: '/a/hc-type-logo.webp', imgW: 209 },
-      { label: t('headlines: fraunces black, soft 100, wonk', 'nagłówki: fraunces black, soft 100, wonk'), sample: '', font: '', size: 0, img: '/a/hc-type-head.webp', imgW: 406 },
-      { label: t('script: yellowtail', 'odręczny: yellowtail'), sample: '', font: '', size: 0, img: '/a/hc-type-script2.webp', imgW: 216 },
+      { label: t('headlines: fraunces black, soft 100, wonk', 'nagłówki: fraunces black, soft 100, wonk'), sample: '', font: '', size: 0, img: '/a/hc-type-head.webp?v=2', imgW: 353 },
+      { label: t('script: yellowtail', 'odręczny: yellowtail'), sample: '', font: '', size: 0, img: '/a/hc-type-script2.webp?v=2', imgW: 156 },
       { label: t('merch: metal mania'), sample: '', font: '', size: 0, img: '/a/hc-type-merch.webp', imgW: 182 },
       { label: t('body: instrument sans', 'tekst: instrument sans'), sample: '', font: '', size: 0, img: '/a/hc-type-body.webp', imgW: 258 },
-      { label: t('labels: dm mono', 'etykiety: dm mono'), sample: '', font: '', size: 0, img: '/a/hc-type-mono.webp', imgW: 235 },
+      { label: t('labels: dm mono', 'etykiety: dm mono'), sample: '', font: '', size: 0, img: '/a/hc-type-mono.webp?v=2', imgW: 248 },
     ],
     mock: '/a/mock-hc-tee.webp',
     aa: { font: '', img: '/a/hc-type-aa.webp' },
@@ -596,6 +598,7 @@ export const projects: Project[] = [
     section2: t("the lofts", "lofty"),
     s2: { big: '/a/zk-big.webp', small: ['/a/zk-s1.webp', '/a/zk-s2.webp', '/a/zk-s3.webp'], bigNote: t("a turntable and 200 records,\nnot a tv", "gramofon i 200 płyt,\nzamiast telewizora"), smallNote: t("a cast-iron tub\nby the window", "żeliwna wanna\nprzy oknie"), bigBg: '#e3d3af' },
     mock: '/a/mock-zk.webp',
+    mockPos: '50% 30%',
     next: { slug: 'modul', label: t("next →  moduł, interior studio, kraków", "dalej →  moduł, pracownia wnętrz, kraków") },
   },
   {
@@ -665,6 +668,7 @@ export const projects: Project[] = [
     section2: t("the projects", "realizacje"),
     s2: { big: '/a/md-big.webp', small: ['/a/md-s1.webp', '/a/md-s2.webp', '/a/md-s3.webp'], bigNote: t("a marble table and tiger chairs,\nnot a showroom", "marmurowy stół i krzesła w tygrysa,\nnie salon meblowy"), smallNote: t("every flat\nin its own colour", "każde mieszkanie\nw innym kolorze"), bigBg: '#E4BDB2' },
     mock: '/a/mock-md.webp',
+    mockPos: '50% 92%',
     next: { slug: 'radiowa58', label: t("next →  radiowa 58, listening bar, kraków", "dalej →  radiowa 58, listening bar, kraków") },
   },
   {
@@ -738,6 +742,7 @@ export const projects: Project[] = [
     section2: t("the room", "sala"),
     s2: { big: '/a/br-big.webp', small: ['/a/br-s1.webp', '/a/br-s2.webp', '/a/br-s3.webp'], bigNote: t("a record wall,\nnot a playlist", "ściana płyt,\nnie playlista"), smallNote: t("candles and a valve amp\ninstead of a screen", "świece i wzmacniacz lampowy\nzamiast ekranu"), bigBg: '#241e18' },
     mock: '/a/mock-br.webp',
+    mockLabel: t('sleeve, menu, ticket', 'okładka, karta i bilet'),
     next: { slug: 'pod-zegarem', label: t("next →  pod zegarem, theatre, kraków", "dalej →  pod zegarem, teatr, kraków") },
   },
   {
@@ -812,6 +817,7 @@ export const projects: Project[] = [
     section2: t("backstage", "kulisy"),
     s2: { big: '/a/pz-big.webp', small: ['/a/pz-s1.webp', '/a/pz-s2.webp', '/a/pz-s3.webp'], bigNote: t("the last two and a half hours\nbefore curtain up", "ostatnie dwie i pół godziny\nprzed kurtyną"), smallNote: t("black and white all week,\ncolour on mondays", "cały tydzień czarno-biało,\nw poniedziałki kolor"), bigBg: '#1f1a16' },
     mock: '/a/mock-pz.webp',
+    mockLabel: t('playbill, programme, ticket', 'afisz, program i bilet'),
     next: { slug: '', label: t("next →  back to the canvas", "dalej →  wróć do wszystkich projektów") },
   },
 ];
